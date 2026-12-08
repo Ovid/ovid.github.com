@@ -40,4 +40,39 @@ subtest 'generated tag-template stub does not include cargo-cult USE Ovid;' => s
       'tag stub heredoc still includes include/tags.tt (sanity check)';
 };
 
+subtest '_sync_static_assets copies new and changed binary assets' => sub {
+
+    # A --file build renders one template, so before this, images added
+    # to root/static/ never reached static/ and t/links.t and t/lint.t
+    # failed until a full rebuild.
+    my $tmp  = Path::Tiny->tempdir;
+    my $src  = $tmp->child('root/static');
+    my $dest = $tmp->child('static');
+
+    $src->child('images')->mkdir;
+    $src->child('images/new.png')->spew_raw('new');
+    $src->child('images/changed.jpg')->spew_raw('fresh');
+    $src->child('images/same.gif')->spew_raw('same');
+    $src->child('css')->mkdir;
+    $src->child('css/main.css')->spew_raw('body {}');
+
+    $dest->child('images')->mkdir;
+    $dest->child('images/changed.jpg')->spew_raw('stale');
+    $dest->child('images/changed.jpg')->touch( time - 3600 );
+    $dest->child('images/same.gif')->spew_raw('kept');
+    $dest->child('images/same.gif')->touch( time + 3600 );
+
+    my $site = Ovid::Site->new( file => 'irrelevant.tt' );
+    $site->_sync_static_assets( "$src", "$dest" );
+
+    is $dest->child('images/new.png')->slurp_raw, 'new',
+      'an asset missing from static/ is copied';
+    is $dest->child('images/changed.jpg')->slurp_raw, 'fresh',
+      'an asset newer in root/static/ replaces the stale copy';
+    is $dest->child('images/same.gif')->slurp_raw, 'kept',
+      'an asset already up to date is left alone';
+    ok !$dest->child('css/main.css')->exists,
+      'files ttree renders as templates are not copied raw';
+};
+
 done_testing;

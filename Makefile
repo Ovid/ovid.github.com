@@ -1,6 +1,6 @@
 # Makefile for website project
 
-.PHONY: all test cover lint format loc build release clean paad help
+.PHONY: all test cover lint format loc build release clean paad dev help
 
 all: lint format test release ## Lint, format, test, then release build
 
@@ -32,6 +32,11 @@ EASY_TUTORIALS ?= $(HOME)/projects/easy-tutorials
 
 paad: ## Check _paad-src/ and rebuild paad/index.html (needs easy-tutorials; override EASY_TUTORIALS=path)
 	perl -I$(EASY_TUTORIALS)/lib $(EASY_TUTORIALS)/bin/build-tutorial -o paad/index.html _paad-src
+
+PORT ?= 7007
+
+dev: ## Serve the site with dev tools on 127.0.0.1 (port 7007; override PORT=n)
+	perl bin/review --port=$(PORT)
 
 clean: ## Remove coverage database and report
 	cover -delete
