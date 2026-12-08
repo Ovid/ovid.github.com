@@ -35,6 +35,9 @@ package Ovid::Site {
     use IPC::System::Simple ();
 
     use Mojo::JSON qw(encode_json);
+
+    # Files ttree copies verbatim instead of rendering as templates.
+    use constant COPY_RE => '\\.(gif|png|jpg|jpeg|pdf|wasm)$';
     use XML::RSS;
 
     # What the two listing pages collect, for their meta description. Without
@@ -159,9 +162,23 @@ package Ovid::Site {
 
         say STDERR "Running ttree on $file";
         $self->_run_ttree_single($file);
+        $self->_sync_static_assets;
 
         say STDERR "Single file rebuild complete.";
         say STDERR "YOU MUST REBUILD THE ENTIRE SITE WITH `bin/build --release` TO RELEASE";
+    }
+
+    # A full build's ttree run copies binary assets into static/; a single-file
+    # build does not, so a newly added image would otherwise be missing until
+    # the next full rebuild.
+    sub _sync_static_assets ( $self, $src = 'root/static', $dest = 'static' ) {
+        my $copy_re = COPY_RE;
+        for my $file ( File::Find::Rule->file->name(qr/$copy_re/)->in($src) ) {
+            my $target = path($dest)->child( path($file)->relative($src) );
+            next if -e $target && -M $target <= -M $file;
+            $target->parent->mkpath;
+            copy( $file, "$target" ) or croak("Could not copy $file to $target: $!");
+        }
     }
 
     sub _run_ttree_single ( $self, $file ) {
@@ -748,7 +765,7 @@ END
         say STDERR "Rebuilding pages...";
         my ($stdout) = $self->_execute_ttree(
             '-a',
-            '--copy' => '\.(gif|png|jpg|jpeg|pdf|wasm)$',
+            '--copy' => COPY_RE,
         );
         say $stdout;
     }
