@@ -1,0 +1,756 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Immediate theme application to prevent flash of white
+    (function() {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}  // throws when site data is blocked
+      const theme = saved ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+    <!-- Google tag (gtag.js) — skipped on localhost so dev browsing doesn't skew stats -->
+  <script>
+    if (location.hostname === 'curtispoe.org' || location.hostname.endsWith('.curtispoe.org')) {
+      const gaTag = document.createElement('script');
+      gaTag.async = true;
+      gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-BVDP76N9NB';
+      document.head.appendChild(gaTag);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BVDP76N9NB');
+    }
+  </script>
+  
+  <!-- Facebook -->
+
+  <meta property="fb:app_id" content="329861788447703">
+  
+  <meta property="og:image" content="https://curtispoe.org/static/images/facebook/ovid-facebook.jpg">
+  <meta property="og:image:alt" content="A black and white image of the author, Curtis “Ovid” Poe.">
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:url" content="https://curtispoe.org/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai">
+  
+  <meta property="og:title" content="How to Build an AI Strategy When You Can’t Predict AI">
+  <meta property="og:description" content="Unless your name is Ray Kurzweil, fortune-telling is a fool&#39;s game. But long-term planning for an uncertain AI future is critical. This article will help you understand.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://curtispoe.org/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai">
+  
+
+  <!-- Basic Page Needs -->
+  <meta charset="utf-8">
+  <title>How to Build an AI Strategy When You Can’t Predict AI</title>
+  <meta name="description" content="Unless your name is Ray Kurzweil, fortune-telling is a fool&#39;s game. But long-term planning for an uncertain AI future is critical. This article will help you understand.">
+  <meta name="author" content="Curtis Poe">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my technical blog" href="https://curtispoe.org/article.rss">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my personal blog" href="https://curtispoe.org/blog.rss">
+
+  <!-- Mobile Specific Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/normalize.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/skeleton.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/main.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/dialog.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/image.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/collapsible.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/dark-mode.css?v=b89207e5">
+  <script src="/static/js/dark-mode.js?v=b89207e5" defer></script>
+  <script src="/static/js/code-scroll.js?v=b89207e5" defer></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/prism.css?v=b89207e5"/>
+    
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  
+
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-row">
+        <a class="wordmark" href="/">Curtis “Ovid” Poe <i>— Politics, programming, and prose</i></a>
+        <div class="masthead-tools">
+  <span id="wasm_search"></span>
+  <!-- Note the usage of `type=module` here as this is an ES6 module -->
+  <script type="module">
+    // Use ES module import syntax to import functionality from the module
+    // that we have compiled.
+    //
+    // Note that the `default` import is an initialization function which
+    // will "boot" the module and make it ready to use. Currently browsers
+    // don't support natively imported WebAssembly as an ES module, but
+    // eventually the manual initialization won't be required!
+    // import { search, default as init } from './tinysearch_engine.js';
+    import { search, default as init } from '/static/js/search/tinysearch_engine.js';
+    window.search = search;
+
+    async function run() {
+      // First up we need to actually load the wasm file, so we use the
+      // default export to inform it where the wasm file is located on the
+      // server, and then we wait on the returned promise to wait for the
+      // wasm to be loaded.
+      //
+      // Note that instead of a string here you can also pass in an instance
+      // of `WebAssembly.Module` which allows you to compile your own module.
+      // Also note that the promise, when resolved, yields the wasm module's
+      // exports which is the same as importing the `*_bg` module in other
+      // modes
+      await init({ module_or_path: '/static/js/search/tinysearch_engine_bg.wasm' });
+    }
+
+    run();
+  </script>
+
+  <script>
+    // And afterwards we can use all the functionality defined in wasm.
+    //
+    // The result count goes to a role="status" region rather than making the
+    // <ul> live: rebuilding a live list announces noise, and zero results
+    // announced nothing at all (WCAG 4.1.3).
+    function clearSearch() {
+      document.getElementById("results").replaceChildren();
+      document.getElementById("search-status").textContent = "";
+    }
+
+    function doSearch() {
+      const value = document.getElementById("demo").value.trim();
+      const ul = document.getElementById("results");
+      const status = document.getElementById("search-status");
+      if (value === "") {
+        clearSearch();
+        return;
+      }
+
+      const results = search(value, 5);
+      ul.replaceChildren();
+
+      for (const [title, url] of results) {
+        const li = document.createElement("li");
+        const elemlink = document.createElement('a');
+        elemlink.innerHTML = title;
+        elemlink.setAttribute('href', url);
+        li.appendChild(elemlink);
+        ul.appendChild(li);
+      }
+      if (results.length === 0) {
+        const li = document.createElement("li");
+        li.className = "no-results";
+        li.textContent = "No results";
+        ul.appendChild(li);
+      }
+      status.textContent = results.length === 0 ? "No results"
+                         : results.length === 1 ? "1 result"
+                         : `${results.length} results`;
+    }
+
+    function wireSearch() {
+      const box = document.getElementById("search");
+      const input = document.getElementById("demo");
+      input.addEventListener("input", doSearch);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          clearSearch();
+        }
+      });
+      // Close the panel once focus leaves the search box and its results,
+      // so it cannot sit over whatever the user tabs to next (WCAG 2.4.11).
+      box.addEventListener("focusout", (e) => {
+        if (!box.contains(e.relatedTarget)) clearSearch();
+      });
+      // Safari does not focus a link on mousedown, so the input would blur
+      // with no relatedTarget and the list would vanish before the click
+      // lands. Keeping focus in the input lets the click navigate.
+      document.getElementById("results").addEventListener("mousedown", (e) => e.preventDefault());
+    }
+	// https://stackoverflow.com/questions/47879864/how-can-i-check-if-a-browser-supports-webassembly#:~:text=There%20are%20a%20few%20ways,js).
+	const wasm_supported = (() => {
+		try {
+			if (typeof WebAssembly === "object"
+				&& typeof WebAssembly.instantiate === "function") {
+				const module = new WebAssembly.Module(Uint8Array.of(0x0, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00));
+				if (module instanceof WebAssembly.Module)
+					return new WebAssembly.Instance(module) instanceof WebAssembly.Instance;
+			}
+		} catch (e) {
+		}
+		return false;
+	})();
+    if (!wasm_supported) {
+      // don't even show them the search box if they don't have web assembly
+      // document.getElementById("wasm_search").innerHTML = "Your browser does not support WebAssembly. Please use a modern browser.";
+    }
+    else {
+      document.getElementById("wasm_search").innerHTML = '<div id="search"><label class="visually-hidden" for="demo">Search this site</label><input type="search" id="demo" placeholder="Search" autocomplete="off"><ul id="results"></ul><p id="search-status" class="visually-hidden" role="status"></p></div>';
+      wireSearch();
+    }
+  </script>
+
+<button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <i class="fa fa-moon-o" aria-hidden="true"></i>
+</button>
+
+        </div>
+      </div>
+<nav class="site-nav" aria-label="Main">
+  <details class="nav-disclosure" open>
+    <summary class="nav-toggle">Menu</summary>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles" aria-current="true">Articles</a><a class="nav-feed" href="/article.rss" aria-label="Articles RSS feed">RSS</a></li>
+      <li><a href="/blog">Blog</a><a class="nav-feed" href="/blog.rss" aria-label="Blog RSS feed">RSS</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/videos">Talks</a></li>
+      <li><a href="/wildagile">WildAgile</a></li>
+      <li><a href="/paad/">Learn PAAD</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </details>
+</nav>
+<script>
+  // The list starts open so the links are visible even where CSS cannot force
+  // a closed <details> open: Firefox gives a closed one's children no frames at
+  // all, and ::details-content only arrived in Firefox 141 -- 140 is the
+  // current ESR, so Debian stable and Tor Browser land on the wrong side of it.
+  // This collapses it back to the disclosure on narrow screens. Inline, and
+  // immediately after the element, so it runs before first paint; a deferred
+  // file would flash the whole menu open on mobile. No JS means an expanded
+  // nav at every width -- readable, not broken.
+  (function() {
+    const nav  = document.querySelector('.nav-disclosure');
+    const wide = matchMedia('(min-width: 60em)');
+    const sync = e => { nav.open = e.matches; };
+    sync(wide);
+    wide.addEventListener('change', sync);
+  })();
+</script>
+
+    </div>
+  </header>
+
+  <div class="wrap">    <div class="opener">
+      <div class="dateblock is-filled">
+        <span class="dateblock-year" aria-hidden="true">2026</span>
+        <span class="dateblock-day" aria-hidden="true">12.08</span>
+        <time class="visually-hidden" datetime="2026-12-08">8 December 2026</time>
+        <span class="dateblock-meta">Articles<br><span id="time"></span>
+        </span>
+      </div>
+      <div class="opener-title">
+        <h1>How to Build an AI Strategy When You Can’t Predict AI</h1>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="marginalia is-filled">
+
+
+
+      </div>
+      <main class="prose" id="content">
+        <div class="prevNext">
+        <a href="/articles/an-agentic-harness-for-pocs" class="prevPost">&laquo; An agentic harness for POCs</a>
+    </div>
+
+<hr>
+
+<aside class="global-message">
+  <p>Read <a href="/paad/">the new tutorial on writing <em>production-quality</em> software with AI</a>.</p>
+</aside>
+
+
+<article id="article">
+<div>
+<nav class="table-of-contents" aria-label="Table of contents">
+<ul>
+<li><a href="#the-day-stockings-disappeared">The Day Stockings Disappeared</a></li>
+<li><a href="#is-your-ai-budget-only-assuming-the-best-case-scenario">Is Your AI Budget Only Assuming the Best-Case Scenario?</a></li>
+<li><a href="#the-2x2-grid">The 2x2 Grid</a>
+<ul>
+<li><a href="#regulatory-clampdown">Regulatory Clampdown</a></li>
+<li><a href="#ai-scarcity">AI Scarcity</a></li>
+</ul>
+</li>
+<li><a href="#dont-focus-on-worst-case-scenarios">Don’t Focus on Worst-Case Scenarios</a></li>
+<li><a href="#an-example">An Example</a></li>
+<li><a href="#where-do-we-go-from-here">Where Do We Go From Here?</a></li>
+</ul>
+</nav>
+</div>
+
+<hr>
+
+<h2><a name="the-day-stockings-disappeared"></a>The Day Stockings Disappeared</h2>
+
+<p><figure class="captioned">
+    <div class="image-container">
+        <a href="/static/images/fake-stockings.jpg" class="enlarge"><img src="/static/images/fake-stockings.jpg" width="600" alt="A woman in the 1940s drawing a line on the back of her leg to simulate a silk or nylon stocking seam."><span class="visually-hidden"> (enlarge image)</span></a>
+    </div>
+    <figcaption>The power of fashion. </figcaption>
+</figure></p>
+
+<p>Around the beginning of WWII, the US government banned the import of silk from
+Japan and thanks to <a href="https://blogs.loc.gov/law/2023/01/what-not-to-wear-clothing-rationing-during-world-war-ii/" target="_blank">clothing rationing
+<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>,
+nylon was diverted for US military use. Women were so used to wearing stockings
+that they started drawing lines on the back of their legs, simulating wearing
+stockings. Due to the ban on silk, <a href="https://time.com/archive/6765295/silk-curtain/" target="_blank">around 500 silk hosiery companies closed
+shop, ending the jobs of an estimated 97,000
+employees<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>.</p>
+
+<p>This brings us to an over-the-top, but very serious question: what would happen
+to your company if, like silk and nylon, AI was suddenly unavailable?</p>
+
+<h2><a name="is-your-ai-budget-only-assuming-the-best-case-scenario"></a>Is Your AI Budget Only Assuming the Best-Case Scenario?</h2>
+
+<p>From what I can see, most companies have limited planning for AI. They’re
+looking at how to roll it out. They’re assuming that AI is going to be better,
+cheaper, and available tomorrow. That assumption is a bet. It’s a good bet.
+But what happens if you’re wrong? Enter <a href="https://en.wikipedia.org/wiki/Scenario_planning" target="_blank">scenario
+planning<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>. At its core,
+scenario planning is testing a strategy against different possible futures. To
+oversimplify (because it’s easy to read about), you use scenario planning when
+you’re making a decision that is expensive to reverse, and when there’s a future
+you can neither predict nor control.</p>
+
+<p>Case in point: Iridium. It was a multi-billion-dollar startup that went into
+bankruptcy less than a year after launch. Why? It was predicated on the 1990
+reality that cellular service was patchy and unreliable. When they finally
+launched<button type="button" class="open-dialog js-only" id="open-dialog-1" aria-haspopup="dialog" aria-controls="dialog-1"><i class="fa fa-clipboard fa_custom" aria-hidden="true"></i><span class="visually-hidden">Footnote 1</span></button><noscript><a href="#footnote-1" id="footnote-1-return" aria-label="Footnote 1"><sup>[1]</sup></a></noscript> in 1998, that was no longer true, and it was stuck with an
+out-of-date business model.</p>
+
+<p>If you only plan for one future and another arrives, you’re potentially
+caught with your pants down. Scenario planning is one way to handle that.</p>
+
+<h2><a name="the-2x2-grid"></a>The 2x2 Grid</h2>
+
+<p>Scenario planning is something that is often taught in universities at the MBA
+level. In reality, many companies avoid scenario plans because they take time to put
+together, political considerations are painful (“my risks are more important
+than your risks”), or they simply have never heard of them. They are, however, a
+powerful tool. The grotesquely oversimplified version:</p>
+
+<ol>
+<li>You’re planning a major initiative.</li>
+<li>You identify the two biggest wildcards: the factors that could make or break it, whose outcomes you can’t predict.</li>
+<li>You map them on a 2x2 matrix to sketch out four distinct future worlds.</li>
+<li>You define early warning signs and a playbook for each.</li>
+</ol>
+
+<p>For an upcoming training on AI in business, I finally got off my lazy duff and
+sketched out a rough scenario plan for AI, covering my two biggest concerns:
+whether quality AI remains plentiful (i.e., it’s there and at an affordable
+price) and whether or not extremely heavy regulation is going to arrive. My
+question was simple: for all four scenarios, what should engineers be great at?</p>
+
+<p>In reality, that question can be generalized to “for all four scenarios, what
+should anyone using AI be great at?”</p>
+
+<p>While I had been <em>meaning</em> to get around to this for a while, I never did that
+until this week. Here’s the slide from the talk. I am now ... uncomfortable.</p>
+
+<p><figure class="image">
+    <div class="image-container">
+        <a href="/static/images/ai-scenario-planning.png" class="enlarge"><img src="/static/images/ai-scenario-planning.png" width="600" alt="Two-by-two grid titled &quot;What must our engineers be great at?&quot;, crossing AI scarcity or abundance with regulatory clampdown or free-for-all.  Four futures: Lights Out, Highest Bidder, Licensed to Code (&quot;Competitive advantage?&quot;) and Gold Rush (&quot;We are here&quot;)."><span class="visually-hidden"> (enlarge image)</span></a>
+    </div>
+    <figcaption>A possible 2x2 scenario </figcaption>
+</figure></p>
+
+<p>Look at the top-left “Lights Out” scenario. In this plan, it requires two
+things:</p>
+
+<ol>
+<li>Heavy AI regulation (much heavier than we have now)</li>
+<li>AI scarcity</li>
+</ol>
+
+<p>If both of those occur, we face the prospect of effectively working without AI.
+Can your company survive that? For some companies today, that answer is clearly
+“no.” But for most, the answer is probably “yes,” if that arrives next week. Is
+that true a few years from now? Even today, I’ve not talked to any other AI
+leaders who have a satisfactory answer to the problem of training junior
+software engineers. It’s also true for product, delivery, security, and so on.
+If it’s “Lights Out” for AI in five years, will you survive? Have you planned
+for this?</p>
+
+<h3><a name="regulatory-clampdown"></a>Regulatory Clampdown</h3>
+
+<p>There’s been (light) regulation in the EU, but what might lead to a heavy
+clampdown?</p>
+
+<ul>
+<li>A famous person dies after AI misdiagnoses their illness.</li>
+<li>An
+<a href="https://huggingface.co/collections/richardyoung/uncensored-and-abliterated-llms" target="_blank">abliterated<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>
+model creates a powerful bioweapon that is used.</li>
+<li>Cryptography is cracked.</li>
+</ul>
+
+<p>All of those are real, albeit unlikely, possibilities. Some are less unlikely
+than others.</p>
+
+<h3><a name="ai-scarcity"></a>AI Scarcity</h3>
+
+<p>Seems unlikely, but for many critical workloads, we rely on top foundation
+models.</p>
+
+<ul>
+<li><a href="https://www.tomshardware.com/tech-industry/sam-altman-distances-openai-from-data-center-bailout-talk" target="_blank">OpenAI has been talking about government bailouts<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> (and subsequently walked back those statements)</li>
+<li><a href="https://business.columbia.edu/insights/anthropic-ipo-investors-five-things-to-know" target="_blank">Anthropic has massive unfunded liabilities<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a></li>
+<li><a href="https://www.investing.com/news/world-news/china-stages-unannounced-pacific-drills-in-silent-intimidation-of-taiwan-officials-say-5024072" target="_blank">China invades Taiwan<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, blocking off new GPU access via TSMC</li>
+</ul>
+
+<p>Again, real, but unlikely possibilities.</p>
+
+<p>What happens if both happen? There’s a strong possibility that AI is heavily
+regulated, access becomes scarce, and your company can’t afford/use what’s left.</p>
+
+<p>And remember that these scenarios aren’t necessarily independent. Heavy
+regulation can itself create scarcity through licensing costs, restrictions on
+deployment, and barriers to market entry.</p>
+
+<p>But remember, we have four scenarios here, not just “all or nothing.”</p>
+
+<h2><a name="dont-focus-on-worst-case-scenarios"></a>Don’t Focus on Worst-Case Scenarios</h2>
+
+<p>Focusing on worst-case scenarios is focusing on the wrong thing. All four
+scenarios in the plan are plausible (assuming you agree with my two
+most impactful issues), so you have to decide on leading indicators that detect
+each, and create a plan to pivot if you see them coming.</p>
+
+<p>First, ask yourself, “Is there anything I can do which helps <em>all</em> of the
+scenarios?” For AI engineering (to keep this focused), “train your engineers to
+specify and validate plans much better.” Yes, this is a “do it now” scenario.</p>
+
+<p>For the “Lights Out” scenario, what about having one or more “no-AI” sprints
+every year? You want to guess (no other option) the odds of this happening and
+figure out the costs if it does. If you’re a landscaping company, it might not
+matter. If you’re an “AI-first” company, you need to pay attention. The
+cost of getting this wrong differs greatly. What insurance would you want and
+how much are you willing to pay for it?</p>
+
+<p>For the “Highest Bidder” scenario (light regulation, but scarce AI), what would
+buying your own hardware bring you? (spoiler: probably nothing unless you’re big
+and you can scale it)</p>
+
+<p>As you work through each of these, you have to decide when it is worth it to
+plan for them, what leading indicators you can use to detect them, and decide
+when to activate your response plans. If you decide to “wait” on an item, you
+<em>must</em> have a trigger decided up-front on when that wait is over.</p>
+
+<h2><a name="an-example"></a>An Example</h2>
+
+<p>Years ago, a client had been saving customer data for two years, waiting until
+there was enough for their data science team to suggest significant changes to
+their product. I was working on something else when I saw a database warning:
+<code>Data truncated for column ...</code>. MySQL wasn’t running in strict mode, so it had
+been quietly chopping the end off the key that linked all of that data together.
+It couldn’t be reconstructed. <a href="/articles/avoid-common-software-project-mistakes">Two years of data had to be thrown
+away</a>.</p>
+
+<p>This client launched a huge, multi-year research project which assumed their
+data collection worked. It did not. But that’s not the real problem. In reality,
+two huge factors in “should we change this product” might be:</p>
+
+<ul>
+<li>Access to capital (can they afford to fund changes suggested by their data?)</li>
+<li>Market change (was what they analyzed relevant to the market?)</li>
+</ul>
+
+<p>They didn’t consider either. They instead spent years gathering data for a
+future they couldn’t guarantee. If they had considered those questions, the
+research might not have been a priority item. Or maybe it would have been. But you
+can’t figure out an answer when you’re asking the wrong questions.</p>
+
+<h2><a name="where-do-we-go-from-here"></a>Where Do We Go From Here?</h2>
+
+<p>So this boils down to three suggestions:</p>
+
+<ol>
+<li>Do now: those things which improve all or most scenarios</li>
+<li>Prepare now: evaluate how you’re going to pivot, if you need to</li>
+<li>Wait: defer expensive actions until your leading indicators trigger</li>
+</ol>
+
+<p>There’s far more which can be said about scenario planning, but what
+happens to your company in a world in which AI is relatively scarce? I don’t think
+it’s likely, but it’s <em>possible</em>.  If that happens and your primary business
+doesn’t rely on AI, you might not care. However, if you’re going all-in on AI,
+isn’t it worth spending a touch of time asking what happens if your bet is
+wrong? If you have software developers who haven’t read or written code in
+years, what then?</p>
+
+<p>So you’ll need leading indicators to determine if other scenarios might
+happen, such as:</p>
+
+<ul>
+<li>Price increases for frontier-model access.</li>
+<li>Increasingly restrictive usage quotas or SLAs.</li>
+<li>Provider financial deterioration or reductions in capital expenditure.</li>
+<li>Worsening GPU delivery lead times.</li>
+<li>Declining performance in internal exercises conducted without AI.</li>
+</ul>
+
+<p>All of those, and more, can be critical to understanding if you need to pivot.</p>
+
+<p>An AI strategy that only works if AI gets better, faster, cheaper, and remains
+available isn’t a strategy. It’s a gamble. You don’t need to believe that AI
+will go away to recognize the danger of building a company that can’t live
+without it.</p>
+
+</article>
+
+
+
+          <p><strong>Please leave a comment below!</strong></p>
+
+
+
+<script type="text/javascript">
+    // estimated reading time
+    // via https://dev.to/michaelburrows/calculate-the-estimated-reading-time-of-an-article-using-javascript-2k9l
+
+    function readingTime() {
+        const article = document.getElementById("article");
+        const count   = s => s.trim() === "" ? 0 : s.trim().split(/\s+/).length;
+
+        // The average eighth grader in the US reads about 250 words a minute, but your average
+        // university student reads at almost twice that speed. However, my technical articles
+        // are more in-depth and can take some time to think about, so be fair to the reader
+        // and assume they'll take a bit longer for that.
+        const wpm   = "articles" === "articles" ? 250 : 350;
+        // innerText includes clipped screen-reader cues such as "(opens in
+        // new tab)", which nobody reads on screen, so take them back out.
+        let words = count(article.innerText);
+        article.querySelectorAll(".visually-hidden").forEach(el => words -= count(el.textContent));
+        const time  = Math.ceil(words / wpm);
+        // The whole phrase is written here so no-JS readers never see a
+        // bare " min read" with no number.
+        document.getElementById("time").innerText = `${time} min read`;
+    }
+    readingTime();
+</script>
+
+
+
+<!-- map images pop up when you click them -->
+<dialog id="overlay" class="overlay"></dialog>
+<script>
+    // A modal <dialog> gives Escape, a focus trap, an inert page and focus
+    // return to the image link for free. The link itself points at the image,
+    // so without JS it still opens the full-size file.
+    //
+    // The <img> is built here rather than sitting empty in the markup: src is
+    // required to be a non-empty URL, so a placeholder image with an empty src
+    // is invalid on every article and blog page. (It costs no request -- the
+    // image loading algorithm aborts on an empty src rather than resolving it
+    // against the document URL, whatever older browsers used to do.)
+    function showOverlay(img) {
+        const overlay = document.getElementById('overlay');
+        const overlayImage = document.createElement('img');
+        overlayImage.src = img.src;
+        overlayImage.alt = img.alt;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'overlay-close';
+        close.textContent = 'Close';
+        overlay.setAttribute('aria-label', img.alt);
+        overlay.replaceChildren(close, overlayImage);
+        overlay.showModal();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.image-container a.enlarge').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showOverlay(this.querySelector('img'));
+            });
+        });
+
+        // The dialog fills the screen, so any click on it closes it.
+        const overlay = document.getElementById('overlay');
+        overlay.addEventListener('click', () => overlay.close());
+    });
+</script>
+
+
+
+<hr>
+        <div class="prevNext">
+        <a href="/articles/an-agentic-harness-for-pocs" class="prevPost">&laquo; An agentic harness for POCs</a>
+    </div>
+
+<hr>
+
+          <p>If you'd like top-notch consulting or training, <a
+          href="mailto:curtis.poe@gmail.com">email me</a> and let's discuss
+          how I can help you. Read <a href="/about">more about me</a>
+          to learn more about my background.</p>
+
+        <div id="disqus_thread"></div>
+      
+        <script>
+        var disqus_config = function () {
+            this.page.url        = "https://curtispoe.org/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai.html";
+            this.page.identifier = "articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai";
+            this.page.title      = "How to Build an AI Strategy When You Can’t Predict AI";
+        };
+        (function() { // DON'T EDIT BELOW THIS LINE
+        var d = document, s = d.createElement('script');
+        s.src = 'https://https-ovid-github-io.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+        })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+      
+      </main><!-- /.prose -->
+    </div><!-- /.page-body -->
+  </div><!-- /.wrap -->
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="shelf">
+        <a href="https://www.amazon.com/Perl-Hacks-Programming-Debugging-Surviving/dp/0596526741/" target="_blank"><img src="/static/images/perl-hacks.jpg" alt="The cover of the “Perl Hacks” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <a href="https://www.amazon.com/Beginning-Perl-Curtis-Poe/dp/1118013840/" target="_blank"><img src="/static/images/beginning-perl.jpg" alt="The cover of the “Beginning Perl” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <p class="shelf-note">
+          <b>About the author</b>
+          Curtis “Ovid” Poe wrote <em>Beginning Perl</em> and co-wrote <em>Perl Hacks</em>.
+          Available for consulting and training — <a href="/about">read more about me</a>.
+        </p>
+      </div>
+
+
+
+<nav class="tag-cloud" aria-labelledby="tag-cloud-heading">
+<h2 class="tag-cloud-heading" id="tag-cloud-heading"><a name="all-tags"></a>All tags</h2>
+<ul class="cloud tags-scrollable">
+
+    <li><a href="/tags/programming" data-weight="9">Software</a></li>
+
+    <li><a href="/tags/ai" data-weight="7">AI</a></li>
+
+    <li><a href="/tags/business" data-weight="7">Business</a></li>
+
+    <li><a href="/tags/oop" data-weight="4">OOP</a></li>
+
+    <li><a href="/tags/perl" data-weight="4">Perl</a></li>
+
+    <li><a href="/tags/corinna" data-weight="3">Corinna</a></li>
+
+    <li><a href="/tags/writing" data-weight="3">Writing</a></li>
+
+    <li><a href="/tags/databases" data-weight="2">Databases</a></li>
+
+    <li><a href="/tags/math" data-weight="2">Math</a></li>
+
+    <li><a href="/tags/personal" data-weight="2">Personal</a></li>
+
+    <li><a href="/tags/politics" data-weight="2">Politics</a></li>
+
+    <li><a href="/tags/science" data-weight="2">Science</a></li>
+
+    <li><a href="/tags/space" data-weight="2">Space</a></li>
+
+    <li><a href="/tags/expat" data-weight="1">Moving Abroad</a></li>
+
+    <li><a href="/tags/family" data-weight="1">Family</a></li>
+
+    <li><a href="/tags/trench" data-weight="1">Trenches</a></li>
+
+</ul>
+</nav>
+
+
+      <div class="colophon">
+        <span>© 2018–2026 Curtis “Ovid” Poe</span>
+        <span class="colophon-links">
+          <a href="https://www.linkedin.com/in/curtispoe/">LinkedIn</a>
+          <a href="https://github.com/Ovid/">GitHub</a>
+          <a href="https://fosstodon.org/@ovid" rel="me">Mastodon</a>
+          <a href="https://bsky.app/profile/ovid.bsky.social">Bluesky</a>
+          <a href="/article.rss">Articles RSS</a>
+          <a href="/blog.rss">Blog RSS</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="arrow" aria-label="Back to top">↑</a>
+
+    
+    <script src="/static/js/prism.js?v=b89207e5"></script>
+    
+    <script src="/static/js/collapsible.js?v=b89207e5"></script>
+	
+    <!-- footnotes https://bitsofco.de/accessible-modal-dialog/ -->
+    
+    <!-- Show JS-only elements when JavaScript is enabled (Feature 002) -->
+    <script>
+        document.write('<style>.js-only { display: inline; }</style>');
+    </script>
+    
+    <div class="dialog-overlay" tabindex="-1" aria-hidden="true"></div>
+    
+    <script type="text/javascript" src="/static/js/Dialog.js?v=b89207e5"></script>
+	  
+            <div id="dialog-1" class="dialog" role="dialog" aria-modal="true" aria-labelledby="note-1" aria-describedby="note-body-1" aria-hidden="true">
+        <strong id="note-1">Footnote #1</strong>
+        <div id="note-body-1">No pun intended, because Iridium depended on LEO
+satellites.</div>
+        <button type="button" aria-label="Close footnote" class="close-dialog" id="close-dialog-1"> <i class="fa fa-times" aria-hidden="true"></i> </button>
+    </div>
+
+    <script>
+        var dialogOverlay = document.querySelector('.dialog-overlay');
+        var myDialog1 = new Dialog(document.querySelector('#dialog-1'), dialogOverlay);
+        myDialog1.addEventListeners('#open-dialog-1', '#close-dialog-1');
+    </script>
+      
+    
+    <!-- NoScript fallback for footnotes (Feature 002-footnote-noscript-fallback) -->
+    <noscript>
+      <aside class="footnotes" id="footnotes-section" aria-label="Footnotes">
+        <h2><a name="footnotes"></a>Footnotes</h2>
+        <ol>
+          
+          <li id="footnote-1">
+            No pun intended, because Iridium depended on LEO
+satellites.
+            <a href="#footnote-1-return" aria-label="Return to footnote 1 reference">
+              ↩ Return to text
+            </a>
+          </li>
+          
+        </ol>
+      </aside>
+    </noscript>
+    
+</body>
+</html>
+
+
