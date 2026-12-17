@@ -1,0 +1,1136 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Immediate theme application to prevent flash of white
+    (function() {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}  // throws when site data is blocked
+      const theme = saved ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+    <!-- Google tag (gtag.js) — skipped on localhost so dev browsing doesn't skew stats -->
+  <script>
+    if (location.hostname === 'curtispoe.org' || location.hostname.endsWith('.curtispoe.org')) {
+      const gaTag = document.createElement('script');
+      gaTag.async = true;
+      gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-BVDP76N9NB';
+      document.head.appendChild(gaTag);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BVDP76N9NB');
+    }
+  </script>
+  
+  <!-- Facebook -->
+
+  <meta property="fb:app_id" content="329861788447703">
+  
+  <meta property="og:image" content="https://curtispoe.org/static/images/facebook/ovid-facebook.jpg">
+  <meta property="og:image:alt" content="A black and white image of the author, Curtis “Ovid” Poe.">
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:url" content="https://curtispoe.org/articles/major-tramp-freighter-blues-update">
+  
+  <meta property="og:title" content="Major Tramp Freighter Blues Update!">
+  <meta property="og:description" content="As part of my drive to show you can write production-quality code with AI, I&#39;ve pushed the Tramp Freighter Blues game to about 150K LOC and added many new features.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://curtispoe.org/articles/major-tramp-freighter-blues-update">
+  
+
+  <!-- Basic Page Needs -->
+  <meta charset="utf-8">
+  <title>Major Tramp Freighter Blues Update!</title>
+  <meta name="description" content="As part of my drive to show you can write production-quality code with AI, I&#39;ve pushed the Tramp Freighter Blues game to about 150K LOC and added many new features.">
+  <meta name="author" content="Curtis Poe">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my technical blog" href="https://curtispoe.org/article.rss">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my personal blog" href="https://curtispoe.org/blog.rss">
+
+  <!-- Mobile Specific Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/normalize.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/skeleton.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/main.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/dialog.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/image.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/collapsible.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/dark-mode.css?v=b89207e5">
+  <script src="/static/js/dark-mode.js?v=b89207e5" defer></script>
+  <script src="/static/js/code-scroll.js?v=b89207e5" defer></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/prism.css?v=b89207e5"/>
+    
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  
+
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-row">
+        <a class="wordmark" href="/">Curtis “Ovid” Poe <i>— Politics, programming, and prose</i></a>
+        <div class="masthead-tools">
+  <span id="wasm_search"></span>
+  <!-- Note the usage of `type=module` here as this is an ES6 module -->
+  <script type="module">
+    // Use ES module import syntax to import functionality from the module
+    // that we have compiled.
+    //
+    // Note that the `default` import is an initialization function which
+    // will "boot" the module and make it ready to use. Currently browsers
+    // don't support natively imported WebAssembly as an ES module, but
+    // eventually the manual initialization won't be required!
+    // import { search, default as init } from './tinysearch_engine.js';
+    import { search, default as init } from '/static/js/search/tinysearch_engine.js';
+    window.search = search;
+
+    async function run() {
+      // First up we need to actually load the wasm file, so we use the
+      // default export to inform it where the wasm file is located on the
+      // server, and then we wait on the returned promise to wait for the
+      // wasm to be loaded.
+      //
+      // Note that instead of a string here you can also pass in an instance
+      // of `WebAssembly.Module` which allows you to compile your own module.
+      // Also note that the promise, when resolved, yields the wasm module's
+      // exports which is the same as importing the `*_bg` module in other
+      // modes
+      await init({ module_or_path: '/static/js/search/tinysearch_engine_bg.wasm' });
+    }
+
+    run();
+  </script>
+
+  <script>
+    // And afterwards we can use all the functionality defined in wasm.
+    //
+    // The result count goes to a role="status" region rather than making the
+    // <ul> live: rebuilding a live list announces noise, and zero results
+    // announced nothing at all (WCAG 4.1.3).
+    function clearSearch() {
+      document.getElementById("results").replaceChildren();
+      document.getElementById("search-status").textContent = "";
+    }
+
+    function doSearch() {
+      const value = document.getElementById("demo").value.trim();
+      const ul = document.getElementById("results");
+      const status = document.getElementById("search-status");
+      if (value === "") {
+        clearSearch();
+        return;
+      }
+
+      const results = search(value, 5);
+      ul.replaceChildren();
+
+      for (const [title, url] of results) {
+        const li = document.createElement("li");
+        const elemlink = document.createElement('a');
+        elemlink.innerHTML = title;
+        elemlink.setAttribute('href', url);
+        li.appendChild(elemlink);
+        ul.appendChild(li);
+      }
+      if (results.length === 0) {
+        const li = document.createElement("li");
+        li.className = "no-results";
+        li.textContent = "No results";
+        ul.appendChild(li);
+      }
+      status.textContent = results.length === 0 ? "No results"
+                         : results.length === 1 ? "1 result"
+                         : `${results.length} results`;
+    }
+
+    function wireSearch() {
+      const box = document.getElementById("search");
+      const input = document.getElementById("demo");
+      input.addEventListener("input", doSearch);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          clearSearch();
+        }
+      });
+      // Close the panel once focus leaves the search box and its results,
+      // so it cannot sit over whatever the user tabs to next (WCAG 2.4.11).
+      box.addEventListener("focusout", (e) => {
+        if (!box.contains(e.relatedTarget)) clearSearch();
+      });
+      // Safari does not focus a link on mousedown, so the input would blur
+      // with no relatedTarget and the list would vanish before the click
+      // lands. Keeping focus in the input lets the click navigate.
+      document.getElementById("results").addEventListener("mousedown", (e) => e.preventDefault());
+    }
+	// https://stackoverflow.com/questions/47879864/how-can-i-check-if-a-browser-supports-webassembly#:~:text=There%20are%20a%20few%20ways,js).
+	const wasm_supported = (() => {
+		try {
+			if (typeof WebAssembly === "object"
+				&& typeof WebAssembly.instantiate === "function") {
+				const module = new WebAssembly.Module(Uint8Array.of(0x0, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00));
+				if (module instanceof WebAssembly.Module)
+					return new WebAssembly.Instance(module) instanceof WebAssembly.Instance;
+			}
+		} catch (e) {
+		}
+		return false;
+	})();
+    if (!wasm_supported) {
+      // don't even show them the search box if they don't have web assembly
+      // document.getElementById("wasm_search").innerHTML = "Your browser does not support WebAssembly. Please use a modern browser.";
+    }
+    else {
+      document.getElementById("wasm_search").innerHTML = '<div id="search"><label class="visually-hidden" for="demo">Search this site</label><input type="search" id="demo" placeholder="Search" autocomplete="off"><ul id="results"></ul><p id="search-status" class="visually-hidden" role="status"></p></div>';
+      wireSearch();
+    }
+  </script>
+
+<button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <i class="fa fa-moon-o" aria-hidden="true"></i>
+</button>
+
+        </div>
+      </div>
+<nav class="site-nav" aria-label="Main">
+  <details class="nav-disclosure" open>
+    <summary class="nav-toggle">Menu</summary>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles" aria-current="true">Articles</a><a class="nav-feed" href="/article.rss" aria-label="Articles RSS feed">RSS</a></li>
+      <li><a href="/blog">Blog</a><a class="nav-feed" href="/blog.rss" aria-label="Blog RSS feed">RSS</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/videos">Talks</a></li>
+      <li><a href="/wildagile">WildAgile</a></li>
+      <li><a href="/paad/">Learn PAAD</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </details>
+</nav>
+<script>
+  // The list starts open so the links are visible even where CSS cannot force
+  // a closed <details> open: Firefox gives a closed one's children no frames at
+  // all, and ::details-content only arrived in Firefox 141 -- 140 is the
+  // current ESR, so Debian stable and Tor Browser land on the wrong side of it.
+  // This collapses it back to the disclosure on narrow screens. Inline, and
+  // immediately after the element, so it runs before first paint; a deferred
+  // file would flash the whole menu open on mobile. No JS means an expanded
+  // nav at every width -- readable, not broken.
+  (function() {
+    const nav  = document.querySelector('.nav-disclosure');
+    const wide = matchMedia('(min-width: 60em)');
+    const sync = e => { nav.open = e.matches; };
+    sync(wide);
+    wide.addEventListener('change', sync);
+  })();
+</script>
+
+    </div>
+  </header>
+
+  <div class="wrap">    <div class="opener">
+      <div class="dateblock is-filled">
+        <span class="dateblock-year" aria-hidden="true">2026</span>
+        <span class="dateblock-day" aria-hidden="true">12.17</span>
+        <time class="visually-hidden" datetime="2026-12-17">17 December 2026</time>
+        <span class="dateblock-meta">Articles<br><span id="time"></span>
+        </span>
+      </div>
+      <div class="opener-title">
+        <h1>Major Tramp Freighter Blues Update!</h1>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="marginalia is-filled">
+
+
+<nav class="tag-list" aria-labelledby="tag-list-label">
+    <p class="tag-list-label" id="tag-list-label">Tags</p>
+    <ul class="inline">
+
+        <li><a href="/tags/ai">AI</a></li>
+
+        <li><a href="/tags/programming">Software</a></li>
+
+    </ul>
+</nav>
+
+
+      </div>
+      <main class="prose" id="content">
+        <div class="prevNext">
+        <a href="/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai" class="prevPost">&laquo; How to Build an AI Strategy When You Can&#39;t Predict AI</a>
+    </div>
+
+<hr>
+
+<aside class="global-message">
+  <p>Read <a href="/paad/">the new tutorial on writing <em>production-quality</em> software with AI</a>.</p>
+</aside>
+
+
+<article id="article">
+<div>
+<nav class="table-of-contents" aria-label="Table of contents">
+<ul>
+<li><a href="#can-ai-handle-legacy-code">Can AI Handle Legacy Code?</a></li>
+<li><a href="#lets-play-a-game">Let’s Play a Game</a>
+<ul>
+<li><a href="#what-is-production-quality-code">What is Production-Quality Code?</a></li>
+<li><a href="#1700-commits-later-ie-the-changes">1,700 Commits Later (i.e., the Changes)</a></li>
+</ul>
+</li>
+<li><a href="#you-just-multiplied-by-ten-right">You Just Multiplied by Ten, Right?</a></li>
+<li><a href="#architecture-the-quiet-killer">Architecture: the Quiet Killer</a></li>
+<li><a href="#parlez-vous-francais-">Parlez-vous français ?</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+<li><a href="#the-three-week-sprint">The Three-Week “Sprint”</a>
+<ul>
+<li><a href="#the-numbers">The numbers</a></li>
+<li><a href="#reading-them-fairly">Reading them fairly</a></li>
+<li><a href="#what-the-numbers-establish">What the numbers establish</a></li>
+<li><a href="#what-they-dont-establish">What they don’t establish</a>
+<ul>
+<li><a href="#100-branch-coverage-on-a-feature-that-never-worked">100% branch coverage on a feature that never worked</a></li>
+<li><a href="#a-bug-on-a-line-that-ran-782-times">A bug on a line that ran 782 times</a></li>
+<li><a href="#a-property-test-that-never-calls-the-games-cargo-code">A property test that never calls the game’s cargo code</a></li>
+</ul>
+</li>
+<li><a href="#property-based-testing">Property-based testing</a></li>
+<li><a href="#what-would-be-stronger-evidence">What would be stronger evidence</a></li>
+<li><a href="#how-it-was-measured">How it was measured</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+
+<hr>
+
+<h2><a name="can-ai-handle-legacy-code"></a>Can AI Handle Legacy Code?</h2>
+
+<p>TL;DR: yes.</p>
+
+<p><a href="/paad/">I teach developers how to write production-quality code with AI</a>.
+That’s a link to my online tutorial, but in reality, it can’t answer the unique
+questions you have, and I’ve found that I have to go back to many of the teams
+I’ve taught and follow up to make sure they have all the support they need.
+They’re often in the “AI-led engineering” mode, with all of its attendant
+failures. I teach them “engineering-led AI” and magical things happen.</p>
+
+<p>As a quick disclaimer, there are two things I <em>don’t</em> teach:</p>
+
+<ul>
+<li>Vibe coding: known, pre-genAI, as “cowboy coding”</li>
+<li>Loop engineering: current status still shows heavy bills, sometimes useless
+output, and terrible architecture.</li>
+</ul>
+
+<p>Maybe I’ll write more about those later. For now, let’s talk about a legacy
+project.</p>
+
+<p><figure class="image">
+    <div class="image-container">
+        <a href="/static/images/tramp-freighter-french.png" class="enlarge"><img src="/static/images/tramp-freighter-french.png" width="600" alt="A French dialog screen."><span class="visually-hidden"> (enlarge image)</span></a>
+    </div>
+    <figcaption>Now available in French! </figcaption>
+</figure></p>
+
+<p>I built <a href="/paad/tramp-freighter">Tramp Freighter Blues</a> entirely with AI. I had
+stopped working on it about seven months ago, considering the game largely
+“done.” I used it as my flagship example during my training. A medium-sized
+project, about one hundred thousand lines of code, and easy to maintain.
+It’s written in React and three.js, and uses Vite (technologies that I don’t
+know). Developers in my classes would sometimes check out the codebase and report back
+that, yeah, they could maintain it.</p>
+
+<p>I also mentioned that, despite its size, it had no known bugs.</p>
+
+<p>Oops. It’s true, there were no known bugs — to me. However, I hadn’t turned on
+notifications, so about three weeks ago, I discovered that
+<a href="https://github.com/myrrhlin" target="_blank">myrrhlin<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> had thoroughly play-tested the game and
+found a few issues, including one <a href="https://github.com/Ovid/tramp-freighter/issues/57" target="_blank">NaN
+issue<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>.<button type="button" class="open-dialog js-only" id="open-dialog-1" aria-haspopup="dialog" aria-controls="dialog-1"><i class="fa fa-clipboard fa_custom" aria-hidden="true"></i><span class="visually-hidden">Footnote 1</span></button><noscript><a href="#footnote-1" id="footnote-1-return" aria-label="Footnote 1"><sup>[1]</sup></a></noscript></p>
+
+<p>So, back to the drawing board. I got drawn back into the game, decided to
+experiment with images, and kept going.</p>
+
+<p>So what happens after seven months and 1,700 commits?</p>
+
+<p>We all know what happens with codebases, both human- and AI-written.</p>
+
+<ul>
+<li>After months of not looking at it, you forget what’s going on.</li>
+<li>Requirements change, features interact, bugs accumulate.</li>
+<li>Solid architectural decisions are no longer valid.</li>
+</ul>
+
+<h2><a name="lets-play-a-game"></a>Let’s Play a Game</h2>
+
+<p>You have an old spaceship that’s falling apart. You owe a loan shark 100,000
+credits. All you want to do is retire, but you have no idea how.</p>
+
+<p>Tramp Freighter Blues is a space trading and survival game, with 135 real stars
+within twenty light years of Sol.<button type="button" class="open-dialog js-only" id="open-dialog-2" aria-haspopup="dialog" aria-controls="dialog-2"><i class="fa fa-clipboard fa_custom" aria-hidden="true"></i><span class="visually-hidden">Footnote 2</span></button><noscript><a href="#footnote-2" id="footnote-2-return" aria-label="Footnote 2"><sup>[2]</sup></a></noscript> There’s a
+dynamic economy (no finding a single profitable trading run and relying on it),
+your spacecraft keeps falling apart, pirates and customs inspections are a
+constant problem, characters remember how you treated them, and more. All you
+want to do is retire, but you need to figure out how (I promise that last
+sentence isn’t projecting!).</p>
+
+<p>So why did I build this? I spent over a year on a secret experiment, <a href="/articles/why-i-am-no-longer-reading-the-ais-code">seeing if
+I could write production-quality code without seeing the
+code</a>. I assumed I would fail
+— and I did fail many times along the way — but in the end, I took all of the
+lessons learned and decided to write this game to see if I could really pull
+this off.</p>
+
+<p>I chose a game because I’ve worked on games in the past and they’re often a
+<em>nightmare</em> of side-effects. Tweak one parameter and watch the balancing of the
+game fall apart. On an e-commerce site, creating a “related items” widget that
+customers don’t like merely means switching it off. For a game, you might
+discover that a seemingly innocuous change to the price of fuel makes it
+mathematically impossible to win. Worse, you might not discover this until
+someone’s spent twenty hours trying.</p>
+
+<h3><a name="what-is-production-quality-code"></a>What is Production-Quality Code?</h3>
+
+<p>There’s no clear definition, so I’ll give you a vague one:</p>
+
+<ol>
+<li>The software does what it’s supposed to do</li>
+<li>A competent developer can understand and maintain it</li>
+</ol>
+
+<p>But what does that second point mean?</p>
+
+<p>Can I introduce a new feature without breaking existing ones? Can I change
+fundamental business rules without hunting throughout the codebase? Can I find
+and fix architecture issues? Can I protect existing user data in migrations? Do
+the tests provide real value?</p>
+
+<p>In the real world, both pre- and post-genAI, production-quality software can
+still have bugs and technical debt. The question isn’t whether or not they
+exist. It’s how well you can manage them.</p>
+
+<h3><a name="1700-commits-later-ie-the-changes"></a>1,700 Commits Later (i.e., the Changes)</h3>
+
+<p>This isn’t everything, but since myrrhlin inspired me to keep going, here’s
+where we are now:</p>
+
+<table>
+<col />
+<col />
+<col />
+<thead>
+<tr>
+	<th>Feature</th>
+	<th>April</th>
+	<th>December</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+	<td>Languages</td>
+	<td>English</td>
+	<td>Added French (more planned)</td>
+</tr>
+<tr>
+	<td>Artwork</td>
+	<td>None</td>
+	<td>All throughout the game</td>
+</tr>
+<tr>
+	<td>Stars</td>
+	<td>117</td>
+	<td>135 (grabbed an up-to-date star catalog)</td>
+</tr>
+<tr>
+	<td>Architecture</td>
+	<td>Game rules embedded in UI</td>
+	<td>Separated game rules from presentation</td>
+</tr>
+<tr>
+	<td>Development checks</td>
+	<td>linting and formatting</td>
+	<td>Additional type, duplication, and a11y checks</td>
+</tr>
+<tr>
+	<td>Starting debt</td>
+	<td>10,000 credits</td>
+	<td>100,000 credits</td>
+</tr>
+</tbody>
+</table>
+
+<p>Some of those look trivial. Let’s dig into why they’re not.</p>
+
+<h2><a name="you-just-multiplied-by-ten-right"></a>You Just Multiplied by Ten, Right?</h2>
+
+<p>Originally, you started out with 500 credits and 10K of debt. Honestly, those
+numbers felt tiny. Like, well, a game. But multiply them both by ten, 5K of
+credits and 100K of debt, and now it feels (to me) like it’s more in line with
+what many of us might actually face. Maybe that’s silly, but I wanted numbers
+that <em>resonated</em>.</p>
+
+<p>So just multiply all prices by 10. Easy-peasy. Grain, instead of 13 ₡ (credits)
+per unit, is now 130. Fuel, instead of 2 ₡, is now 20 ₡. Everything seemed more
+meaningful, impactful. The commodity prices, the outstanding debt, interest and
+repayments, job rewards and penalties, repair costs, bribes, rounding and
+numerical consistency, updating saved games, screen layout, test updates, and
+...</p>
+
+<p>Hmm, there’s more here than I realized.</p>
+
+<p>I used the <a href="https://github.com/obra/superpowers/" target="_blank">Superpowers<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> <code>/brainstorming</code>
+skill and it caught a lot of this up front. But not all. I used PAAD’s
+<code>/pushback</code> on the resulting design document, along with judicious use of
+<code>/rethink</code> for more complicated topics. The Superpowers <code>/writing-plans</code> skill
+produced a plan that wasn’t quite aligned, as caught by PAAD’s <code>/alignment</code>
+check.</p>
+
+<p>Then came the implementation, and running <code>/agentic-review</code> over the result several
+times until I got it right (along with <code>/uat</code> runs, but that’s a private skill):</p>
+
+<div class="shadow"><pre class="scrolled"><code>*   0c5ca27f - Merge branch &#39;ovid/pricing&#39; (2 weeks ago) &lt;Ovid&gt;
+|\
+| * 34958b57 - PAAD Reviews (2 weeks ago) &lt;Ovid&gt;
+| * 16856de7 - fix(ui): keep outcome and epilogue labels clear of their values (2 weeks ago) &lt;Ovid&gt;
+| * 425b4d95 - docs(uat): rescale note amounts and record scanner and version lessons (2 weeks ago) &lt;Ovid&gt;
+| * ce2ad0c0 - docs(backlog): two pre-existing label layout bugs found in UAT (2 weeks ago) &lt;Ovid&gt;
+| * 9e52e43c - fix(achievements): group digits in progress counts (2 weeks ago) &lt;Ovid&gt;
+| * e8645827 - chore: bump version to 6.0.0 for the x10 credit scale (2 weeks ago) &lt;Ovid&gt;
+| * 5039b84f - refactor(danger): compute the failed-bribe total in one place (2 weeks ago) &lt;Ovid&gt;
+| * fcc7a48e - fix(save): narrow saved prices before reusing them (2 weeks ago) &lt;Ovid&gt;
+| * bf55bbd9 - docs(cargo): match the formatStackQtyAndPrice example to its output (2 weeks ago) &lt;Ovid&gt;
+| * 0a37b0d7 - docs(backlog): note that entries before the x10 rescale use the old credit scale (2 weeks ago) &lt;Ovid&gt;
+| * 82415336 - test: stop assuming a comma thousands separator in credit assertions (2 weeks ago) &lt;Ovid&gt;
+| * 907ca4d4 - fix(save): price commodities missing from a loaded price snapshot (2 weeks ago) &lt;Ovid&gt;
+| * b856899e - fix(achievements): format Credits Earned as a credit amount (2 weeks ago) &lt;Ovid&gt;
+| * eb7a76ec - docs: point at SAVE_FORMAT_VERSION instead of quoting a stale literal (2 weeks ago) &lt;Ovid&gt;
+| * 9debf987 - fix(dialogue): group Dr. Kim&#39;s emergency loan amount like the other lenders (2 weeks ago) &lt;Ovid&gt;
+| * 11079b19 - refactor(danger): compute pirate counter-proposal credits in one place (2 weeks ago) &lt;Ovid&gt;
+| * 104a57e2 - style: keep x10 credit amounts readable in finance and inspection panels (2 weeks ago) &lt;Ovid&gt;
+| * 76670885 - feat(ui): format every credit amount through formatCredits (2 weeks ago) &lt;Ovid&gt;
+| * de2e3c71 - feat(save): migrate 5.0.0 saves to the x10 credit scale (2 weeks ago) &lt;Ovid&gt;
+| * d994fbfc - feat(economy): scale credit amounts in narrative data, dialogue, comments and docs (2 weeks ago) &lt;Ovid&gt;
+| * 693330a9 - feat(economy): multiply every credit constant by 10 (2 weeks ago) &lt;Ovid&gt;
+| * 5c63d153 - test: guard the cash-to-price and cargo-to-threat ratios (2 weeks ago) &lt;Ovid&gt;
+| * 85e2e538 - docs: plan for the x10 credit scale, with pushback and alignment fixes (2 weeks ago) &lt;Ovid&gt;
+| * 820a8e94 - docs: complete the credit-scale design and migrate old saves (2 weeks ago) &lt;Ovid&gt;
+| * d722d44d - docs: design for scaling all credit values by 10 (2 weeks ago) &lt;Ovid&gt;
+|/
+</code></pre></div>
+
+<p>While digging into this, I discovered that I had some balancing issues for jobs and pirate encounters.</p>
+
+<div class="shadow"><pre class="scrolled"><code>*   004363bc - Merge branch &#39;ovid/job-failures&#39; (2 weeks ago) &lt;Ovid&gt;
+|\
+| * 63ce5fa2 - docs(uat): note how to re-roll a seeded pirate negotiation (2 weeks ago) &lt;Ovid&gt;
+| * 0db58511 - docs(review): agentic review of job cargo and pirate losses (2 weeks ago) &lt;Ovid&gt;
+| * 6fce7045 - fix(danger): the credit-demand dialogue no longer denies carrying cargo (2 weeks ago) &lt;Ovid&gt;
+| * bac5406d - docs(backlog): remove the two job cargo loss entries this fixes (2 weeks ago) &lt;Ovid&gt;
+| * 5adaef39 - fix(save): narrow unvalidated cargo and job quantities when grandfathering short jobs (2 weeks ago) &lt;Ovid&gt;
+| * d098fa68 - fix(save): keep jobs that old saves left short deliverable (2 weeks ago) &lt;Ovid&gt;
+| * a6eef39f - feat(danger): warn which jobs Dump Cargo would fail (2 weeks ago) &lt;Ovid&gt;
+| * ac497849 - fix(danger): a failed medicine claim demands credits when the cargo share is nothing (2 weeks ago) &lt;Ovid&gt;
+| * 35e6ca66 - fix(danger): describe the counter-offer by its own cargo share (2 weeks ago) &lt;Ovid&gt;
+| * b1e3a4d4 - fix(danger): pirates demand credits when their cargo share is under a unit (2 weeks ago) &lt;Ovid&gt;
+| * a0f057bf - fix(missions): a delivery job needs its full cargo aboard (2 weeks ago) &lt;Ovid&gt;
+| * c943d134 - fix(danger): pirate tribute spares job cargo; Dump Cargo does not (2 weeks ago) &lt;Ovid&gt;
+| * d833ab0e - refactor(cargo): share one integer rounding rule for percentage losses (2 weeks ago) &lt;Ovid&gt;
+| * 3963c0c4 - docs(plans): pushback and alignment fixes for job cargo and pirate losses (2 weeks ago) &lt;Ovid&gt;
+| * ab83e261 - docs(plans): implementation plan for job cargo and pirate losses (2 weeks ago) &lt;Ovid&gt;
+| * c6d02b7f - docs(plans): pushback on job cargo and pirate losses (2 weeks ago) &lt;Ovid&gt;
+| * 4f2ef97f - docs(plans): job cargo and pirate losses design (2 weeks ago) &lt;Ovid&gt;
+|/
+</code></pre></div>
+
+<p>And then I experimented with NPC images and they made such a dramatic impact
+that I took the time to add images throughout. And also dialogue fixes. And
+architectural reviews, and, and, and ...</p>
+
+<p><figure class="image">
+    <div class="image-container">
+        <a href="/static/images/landing-page-french.png" class="enlarge"><img src="/static/images/landing-page-french.png" width="600" alt="The French version of the landing page"><span class="visually-hidden"> (enlarge image)</span></a>
+    </div>
+    <figcaption>The new landing page, with background image, in French. </figcaption>
+</figure></p>
+
+<p>The codebase increased almost 50% in size in that time.</p>
+
+<h2><a name="architecture-the-quiet-killer"></a>Architecture: the Quiet Killer</h2>
+
+<p>In the git history, you’ll notice I regularly merge <code>ovid/architecture</code>
+branches, where I used the <code>/agentic-architecture</code> skill to find technical debt
+and used <code>/fix-architecture</code>. Many developers are using PAAD’s “per-feature”
+loop. Some are using the <code>/test-roadmap</code> skill (<a href="/articles/i-keep-accidentally-finding-zero-day-exploits">which has the annoying habit of
+finding zero-day
+exploits</a>) to build out
+their entire test suite, even for untested legacy codebases. Those teams that
+have drunk the PAAD Kool-Aid have accelerated their development quite nicely,
+but other teams ... are going to be part of my New Year’s 2027 resolution.</p>
+
+<p>But in working with all of these teams, I find that most are not using the
+<code>/agentic-architecture</code> skill yet. That’s a problem.</p>
+
+<p>Imagine you have designed the world’s most amazing car — but only the exterior.
+Everyone, based on your promises, wants to buy it. So you hire world-class
+experts to design the brakes, engine, drivetrain, and so on. They do their
+amazing work, but in isolation, and in trying to integrate it, they have to make
+small compromises. Maybe the drivetrain can’t handle the engine’s torque. Maybe
+the brakes don’t quite fit.<button type="button" class="open-dialog js-only" id="open-dialog-3" aria-haspopup="dialog" aria-controls="dialog-3"><i class="fa fa-clipboard fa_custom" aria-hidden="true"></i><span class="visually-hidden">Footnote 3</span></button><noscript><a href="#footnote-3" id="footnote-3-return" aria-label="Footnote 3"><sup>[3]</sup></a></noscript> So little
+compromises get made and in software, we call that “technical debt.” But unlike
+cars, the “chassis” of the software can change all the time and we keep cramming
+in new features every week.</p>
+
+<p>Vibe coding (a.k.a. “prompt and pray”) accumulates technical debt very quickly.
+Spec-driven development accumulates it more slowly. PAAD slows this down even
+more, giving you a fighting chance to manage it. But if you’re not regularly
+reviewing your architecture (manually or via <code>/agentic-architecture</code>), your
+software is still degrading and that degradation <em>accelerates</em>. Why? Because the
+degraded software is the pattern on top of which the newer features are modeled.</p>
+
+<p>When Tramp Freighter Blues first hit about 75K LOC in February of this year
+(2026), I was finding that, despite my discipline, it was getting harder and
+harder to add new features. Even simple features were taking forever.</p>
+
+<p>I thought, perhaps, that I had reached AI’s limit, but I realized that humans
+have this same issue: as codebases grow, it’s often hard to add new features ...
+because they have to work around architectural limitations. I decided to do a
+deep dive into architecture and the original version of the
+<code>/agentic-architecture</code> skill was born. After multiple branches of architecture
+fixes were put in place, features became easy to add again!</p>
+
+<h2><a name="parlez-vous-francais-"></a>Parlez-vous français ?</h2>
+
+<p>Adding i18n was a challenge. If a system isn’t designed for it up front, it’s a
+nightmare.</p>
+
+<ul>
+<li>Extracting user-facing strings.</li>
+<li>Translating branching dialogue and narrative content.</li>
+<li>Handling dynamic values and grammatical differences.</li>
+<li>Accommodating longer text in constrained interfaces.</li>
+<li>Detecting browser language and supporting manual selection.</li>
+<li>Ensuring that future development doesn’t silently introduce untranslated strings.</li>
+</ul>
+
+<p>For French, in particular, when speaking to an NPC, if your reputation increases
+enough, they switch from the formal “you” (<em>vous</em>) to the informal (<em>tu</em>).
+That means the verbs are now conjugated differently. And because the game has no
+concept of gender, much of the text had to be reworded to avoid addressing the
+player by the wrong gender.</p>
+
+<p>This was, by far, the largest PR I put into the game. Over 500 files, about 30K
+lines of changes, and multiple rounds of <code>/agentic-review</code>. I experimented with
+<a href="https://code.claude.com/docs/en/goal" target="_blank">Claude Code’s <code>/goal</code> feature<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> to make
+this happen, after a lot of time <code>/brainstorming</code> and pushing back on the plan.
+I overreached and consider French to be “alpha” quality, but I’m happy to have it
+out there as a start.</p>
+
+<h2><a name="conclusion"></a>Conclusion</h2>
+
+<p>Yup. Lots of work. Lots of fun. And once again, solid evidence that a legacy
+codebase can be maintained with PAAD. And I make everything public, so you can
+judge for yourself if I’m telling the truth, rather than just taking my word for
+it. What follows, aside from the opening paragraph, is generated by Claude. It
+also shows things I missed, but I’m leaving it so you can see for yourself what
+did and did not work.</p>
+
+<hr />
+
+<h2><a name="the-three-week-sprint"></a>The Three-Week “Sprint”</h2>
+
+<p>So in the last three weeks, while sitting alone in hotel rooms at night (long
+story; I travel a lot), what did I get done while picking up this legacy
+codebase? (In other words, what did I get done, part-time, during this time?)</p>
+
+<p>The following is written by Claude.</p>
+
+<p>This compares two versions of Tramp Freighter Blues:</p>
+
+<ul>
+<li><strong>June:</strong> <code>c63dee38</code>, 5 June 2026</li>
+<li><strong>December:</strong> <code>34a16a73</code>, 17 December 2026</li>
+</ul>
+
+<p>Work stopped after the June commit and resumed on 24 November, so everything
+between the two versions was done in just over three weeks. That is 1,725
+commits, made on 21 different days.</p>
+
+<p>Both versions were measured with the same tools, in temporary clones. Both full test suites passed twice.</p>
+
+<h3><a name="the-numbers"></a>The numbers</h3>
+
+<table>
+<col />
+<col />
+<col />
+<thead>
+<tr>
+	<th>Metric</th>
+	<th>June</th>
+	<th>December</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+	<td>Application lines of code (JS/JSX)</td>
+	<td>31,034</td>
+	<td>36,293 (+17%)</td>
+</tr>
+<tr>
+	<td>Test lines of code (JS/JSX)</td>
+	<td>66,477</td>
+	<td>93,548 (+41%)</td>
+</tr>
+<tr>
+	<td>Automated tests</td>
+	<td>4,393</td>
+	<td>7,725 (+76%)</td>
+</tr>
+<tr>
+	<td>Property-based tests</td>
+	<td>467</td>
+	<td>455</td>
+</tr>
+<tr>
+	<td>Generated cases per run</td>
+	<td>50,275</td>
+	<td>56,124</td>
+</tr>
+<tr>
+	<td>Branch coverage</td>
+	<td>88.2%</td>
+	<td>95.1%</td>
+</tr>
+<tr>
+	<td>Code duplication (application)</td>
+	<td>3.20%</td>
+	<td>0.94%</td>
+</tr>
+<tr>
+	<td>Highest cyclomatic complexity (top three)</td>
+	<td>88, 48, 38</td>
+	<td>76, 62, 42</td>
+</tr>
+<tr>
+	<td>Functions with complexity over 20</td>
+	<td>22 of 2,095</td>
+	<td>20 of 2,741</td>
+</tr>
+<tr>
+	<td>Largest logic files (lines of code)</td>
+	<td>1,318 / 1,230 / 784</td>
+	<td>1,591 / 1,052 / 1,002</td>
+</tr>
+<tr>
+	<td>Lint violations, each version’s own rules</td>
+	<td>0</td>
+	<td>0</td>
+</tr>
+<tr>
+	<td>Lint violations, December’s rules</td>
+	<td>749</td>
+	<td>0</td>
+</tr>
+<tr>
+	<td>Type errors, December’s settings</td>
+	<td>3,555</td>
+	<td>0</td>
+</tr>
+</tbody>
+</table>
+
+<h3><a name="reading-them-fairly"></a>Reading them fairly</h3>
+
+<p><strong>Application size.</strong> The line counts leave out blank lines, comments, CSS and
+translations. Leaving out translations favors December: 3,661 lines of English
+text now live in the translation files, and much of that text was counted as
+code in June. Real growth is somewhat above 17%.</p>
+
+<p><strong>Number of tests.</strong> The total rose 76%, but the number of test blocks in the source rose only about 39%, from 4,164 to 5,802. Much of the rest is one test repeated over a table of inputs. Many of the new tests also check code conventions, such as how CSS classes are used, rather than gameplay.</p>
+
+<p><strong>Lint.</strong> Each version passes its own rules, so “0 to 0” hides the real change, which is that the rules got stricter. Checked against December’s rules, June has 749 violations. Of those, 641 concern import style or magic numbers, not bugs. Inline lint suppressions in <code>src</code> rose from 3 to 7.</p>
+
+<p><strong>Type errors.</strong> June had no type checking. Most of its 3,555 errors are probably missing annotations rather than bugs, though nobody has sorted through them.</p>
+
+<p><strong>Large files.</strong> This did not improve. <code>game-coordinator.js</code> grew 29%, from 1,230 to 1,591 lines, and the number of logic files over 500 lines went from 7 to 13. The median logic file did shrink, from 102 to 70 lines.</p>
+
+<p><strong>Complexity.</strong> The share of functions with complexity over 20 fell, but the worst ones are still very complex. The second-worst, <code>addStateDefaults</code>, went from 48 to 62.</p>
+
+<p><strong>CSS.</strong> It is counted separately: 9,098 lines in June, 8,832 in December. The 35 global stylesheets became 61 CSS Modules and two global files, <code>base.css</code> and <code>variables.css</code>. CSS Modules are a common React convention, though not the only one. They keep class names from colliding, but they do not stop inheritance or element selectors from crossing between components. The test setup turns the scoping off, so the tests do not prove the isolation.</p>
+
+<h3><a name="what-the-numbers-establish"></a>What the numbers establish</h3>
+
+<ul>
+<li>Far more of the code runs under test. The biggest gain is in the UI: branch coverage in <code>src/features</code> went from 76% to 90.5%.</li>
+<li>There is much less copy-pasted application code.</li>
+<li>December meets stricter rules than June did, including full type checking.</li>
+</ul>
+
+<h3><a name="what-they-dont-establish"></a>What they don’t establish</h3>
+
+<p>They do not show that the game is correct, fun or balanced, or that it has fewer bugs than it did in June. Coverage records that a line ran. It does not record that anyone checked the result.</p>
+
+<p>Three examples from this codebase show the difference.</p>
+
+<h4><a name="100-branch-coverage-on-a-feature-that-never-worked"></a>100% branch coverage on a feature that never worked</h4>
+
+<p>The <code>lucky_ship</code> quirk is meant to give the player a small chance of surviving a failed combat roll. In June it reused the roll that had just failed. That number was always too high to pass the quirk’s much lower threshold, so the quirk could never trigger.</p>
+
+<p>Simulating 150,000 combat rolls against June’s code, across a range of karma and both enemy strengths the game used, gave 81,538 failures. The quirk rescued none of them.</p>
+
+<p>Even so, <code>combat.js</code> had 100% branch coverage. Its tests reached the rescue by setting the enemy’s strength modifier to <code>1.0</code>, which made normal success impossible, and passing in a very low roll. The only value the game itself ever set was <code>0.1</code>. The tests proved that the branch worked when reached, but not that the game could reach it.</p>
+
+<p>Fixed in <code>f9240706</code>.</p>
+
+<h4><a name="a-bug-on-a-line-that-ran-782-times"></a>A bug on a line that ran 782 times</h4>
+
+<p>Moving mission cargo into the hidden hold dropped its mission ID. The goods then counted as ordinary cargo with no price, and selling them corrupted the player’s credits.</p>
+
+<p>The faulty code ran 782 times in each run of June’s test suite. No test checked that the mission ID survived.</p>
+
+<p>Fixed in <code>8ff12efa</code>.</p>
+
+<h4><a name="a-property-test-that-never-calls-the-games-cargo-code"></a>A property test that never calls the game’s cargo code</h4>
+
+<p><code>hidden-cargo-separation.property.test.js</code> is meant to show that hidden cargo stays separate from regular cargo. It assigns two arrays to the game state, reads them back, and confirms that they are different arrays.</p>
+
+<p>To check it, both cargo-moving functions were changed to throw an error. The test still passed. Other tests did catch the breakage, with 35 failures in December, so the code is covered. It just isn’t covered by the test named for it.</p>
+
+<p>This test was still in the December version and I didn’t discover it until writing this article. It is now fixed.</p>
+
+<h3><a name="property-based-testing"></a>Property-based testing</h3>
+
+<p>An ordinary test checks one example: with these credits and this cargo, this purchase is refused. A property-based test states a rule and lets fast-check generate inputs that try to break it. That suits a game in which hull, fuel, credits, cargo, karma and reputation combine in more ways than anyone could list by hand.</p>
+
+<p>The number of property tests fell slightly, from 467 to 455. The improvement is in what the newer ones check.</p>
+
+<p><strong>A button agrees with its action.</strong> The interface asks the game “can I do this?” to decide whether a button is enabled. <code>check-matches-action.property.test.js</code> generates game states and verifies that the answer matches what happens when the action runs. It covers 24 pairs of checks and actions, most of them with 300 generated cases. A further test fails if someone adds a new check without pairing it with its action or recording why it is exempt.</p>
+
+<p><strong>Cargo is never created or destroyed.</strong> <code>cargo-storage-conservation.property.test.js</code> makes 8 to 16 random store and retrieve moves, some of them invalid. After every move it confirms that the total is unchanged, that mission cargo has not reached storage, and that storage is within its limit.</p>
+
+<p>Both also guard against passing for no reason. The first fails if its inputs never produce both an allowed and a refused result. The second fails if storage never reaches its limit. Without guards like these, a property test can pass because its inputs never reached the interesting case.</p>
+
+<p>The 56,124 generated cases are not 56,124 distinct game states. Some properties pick 100 times from about a dozen values, so they repeat themselves. Most vary a few fields rather than playing through a sequence of moves. Passing means that no counterexample was found among the inputs tried, not that none exists.</p>
+
+<h3><a name="what-would-be-stronger-evidence"></a>What would be stronger evidence</h3>
+
+<p>Mutation testing would address the gap directly: break the code automatically in many small ways and count how often a test fails. Here it has only been done by hand, for the cargo moves described above.</p>
+
+<h3><a name="how-it-was-measured"></a>How it was measured</h3>
+
+<ul>
+<li><strong>Lines of code:</strong> cloc 2.06 on tracked files. Translations (<code>src/i18n/locales</code>) are excluded. Game data is included in the application total and excluded from the largest-file figures. December’s 589 lines of TypeScript type declarations are not in its total.</li>
+<li><strong>Tests and coverage:</strong> Vitest 1.6.1 with its v8 coverage. With translations and game data left out, branch coverage is 87.3% in June and 94.9% in December.</li>
+<li><strong>Property-based tests:</strong> counted as they ran, by wrapping fast-check’s <code>assert</code>. A test counts if it called <code>assert</code>. A generated case is one execution of a property.</li>
+<li><strong>Duplication:</strong> jscpd 5.4.3 with the project’s December settings (40-token minimum), excluding game data, translations and CSS. The tests contain far more duplication than the application: 27% in June and 20% in December.</li>
+<li><strong>Complexity:</strong> cyclomatic complexity from ESLint 9.39.1, over everything in <code>src</code>, with inline suppressions ignored.</li>
+<li><strong>Lint under December’s rules:</strong> <code>src</code> and <code>tests</code>, using December’s ESLint configuration and plugins.</li>
+</ul>
+
+</article>
+
+
+
+          <p><strong>Please leave a comment below!</strong></p>
+
+
+
+<script type="text/javascript">
+    // estimated reading time
+    // via https://dev.to/michaelburrows/calculate-the-estimated-reading-time-of-an-article-using-javascript-2k9l
+
+    function readingTime() {
+        const article = document.getElementById("article");
+        const count   = s => s.trim() === "" ? 0 : s.trim().split(/\s+/).length;
+
+        // The average eighth grader in the US reads about 250 words a minute, but your average
+        // university student reads at almost twice that speed. However, my technical articles
+        // are more in-depth and can take some time to think about, so be fair to the reader
+        // and assume they'll take a bit longer for that.
+        const wpm   = "articles" === "articles" ? 250 : 350;
+        // innerText includes clipped screen-reader cues such as "(opens in
+        // new tab)", which nobody reads on screen, so take them back out.
+        let words = count(article.innerText);
+        article.querySelectorAll(".visually-hidden").forEach(el => words -= count(el.textContent));
+        const time  = Math.ceil(words / wpm);
+        // The whole phrase is written here so no-JS readers never see a
+        // bare " min read" with no number.
+        document.getElementById("time").innerText = `${time} min read`;
+    }
+    readingTime();
+</script>
+
+
+
+<!-- map images pop up when you click them -->
+<dialog id="overlay" class="overlay"></dialog>
+<script>
+    // A modal <dialog> gives Escape, a focus trap, an inert page and focus
+    // return to the image link for free. The link itself points at the image,
+    // so without JS it still opens the full-size file.
+    //
+    // The <img> is built here rather than sitting empty in the markup: src is
+    // required to be a non-empty URL, so a placeholder image with an empty src
+    // is invalid on every article and blog page. (It costs no request -- the
+    // image loading algorithm aborts on an empty src rather than resolving it
+    // against the document URL, whatever older browsers used to do.)
+    function showOverlay(img) {
+        const overlay = document.getElementById('overlay');
+        const overlayImage = document.createElement('img');
+        overlayImage.src = img.src;
+        overlayImage.alt = img.alt;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'overlay-close';
+        close.textContent = 'Close';
+        overlay.setAttribute('aria-label', img.alt);
+        overlay.replaceChildren(close, overlayImage);
+        overlay.showModal();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.image-container a.enlarge').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showOverlay(this.querySelector('img'));
+            });
+        });
+
+        // The dialog fills the screen, so any click on it closes it.
+        const overlay = document.getElementById('overlay');
+        overlay.addEventListener('click', () => overlay.close());
+    });
+</script>
+
+
+
+<hr>
+        <div class="prevNext">
+        <a href="/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai" class="prevPost">&laquo; How to Build an AI Strategy When You Can&#39;t Predict AI</a>
+    </div>
+
+<hr>
+
+          <p>If you'd like top-notch consulting or training, <a
+          href="mailto:curtis.poe@gmail.com">email me</a> and let's discuss
+          how I can help you. Read <a href="/about">more about me</a>
+          to learn more about my background.</p>
+
+        <div id="disqus_thread"></div>
+      
+        <script>
+        var disqus_config = function () {
+            this.page.url        = "https://curtispoe.org/articles/major-tramp-freighter-blues-update.html";
+            this.page.identifier = "articles/major-tramp-freighter-blues-update";
+            this.page.title      = "Major Tramp Freighter Blues Update!";
+        };
+        (function() { // DON'T EDIT BELOW THIS LINE
+        var d = document, s = d.createElement('script');
+        s.src = 'https://https-ovid-github-io.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+        })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+      
+      </main><!-- /.prose -->
+    </div><!-- /.page-body -->
+  </div><!-- /.wrap -->
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="shelf">
+        <a href="https://www.amazon.com/Perl-Hacks-Programming-Debugging-Surviving/dp/0596526741/" target="_blank"><img src="/static/images/perl-hacks.jpg" alt="The cover of the “Perl Hacks” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <a href="https://www.amazon.com/Beginning-Perl-Curtis-Poe/dp/1118013840/" target="_blank"><img src="/static/images/beginning-perl.jpg" alt="The cover of the “Beginning Perl” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <p class="shelf-note">
+          <b>About the author</b>
+          Curtis “Ovid” Poe wrote <em>Beginning Perl</em> and co-wrote <em>Perl Hacks</em>.
+          Available for consulting and training — <a href="/about">read more about me</a>.
+        </p>
+      </div>
+
+
+
+<nav class="tag-cloud" aria-labelledby="tag-cloud-heading">
+<h2 class="tag-cloud-heading" id="tag-cloud-heading"><a name="all-tags"></a>All tags</h2>
+<ul class="cloud tags-scrollable">
+
+    <li><a href="/tags/programming" data-weight="9">Software</a></li>
+
+    <li><a href="/tags/ai" data-weight="7">AI</a></li>
+
+    <li><a href="/tags/business" data-weight="7">Business</a></li>
+
+    <li><a href="/tags/oop" data-weight="4">OOP</a></li>
+
+    <li><a href="/tags/perl" data-weight="4">Perl</a></li>
+
+    <li><a href="/tags/corinna" data-weight="3">Corinna</a></li>
+
+    <li><a href="/tags/writing" data-weight="3">Writing</a></li>
+
+    <li><a href="/tags/databases" data-weight="2">Databases</a></li>
+
+    <li><a href="/tags/math" data-weight="2">Math</a></li>
+
+    <li><a href="/tags/personal" data-weight="2">Personal</a></li>
+
+    <li><a href="/tags/politics" data-weight="2">Politics</a></li>
+
+    <li><a href="/tags/science" data-weight="2">Science</a></li>
+
+    <li><a href="/tags/space" data-weight="2">Space</a></li>
+
+    <li><a href="/tags/expat" data-weight="1">Moving Abroad</a></li>
+
+    <li><a href="/tags/family" data-weight="1">Family</a></li>
+
+    <li><a href="/tags/trench" data-weight="1">Trenches</a></li>
+
+</ul>
+</nav>
+
+
+      <div class="colophon">
+        <span>© 2018–2026 Curtis “Ovid” Poe</span>
+        <span class="colophon-links">
+          <a href="https://www.linkedin.com/in/curtispoe/">LinkedIn</a>
+          <a href="https://github.com/Ovid/">GitHub</a>
+          <a href="https://fosstodon.org/@ovid" rel="me">Mastodon</a>
+          <a href="https://bsky.app/profile/ovid.bsky.social">Bluesky</a>
+          <a href="/article.rss">Articles RSS</a>
+          <a href="/blog.rss">Blog RSS</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="arrow" aria-label="Back to top">↑</a>
+
+    
+    <script src="/static/js/prism.js?v=b89207e5"></script>
+    
+    <script src="/static/js/collapsible.js?v=b89207e5"></script>
+	
+    <!-- footnotes https://bitsofco.de/accessible-modal-dialog/ -->
+    
+    <!-- Show JS-only elements when JavaScript is enabled (Feature 002) -->
+    <script>
+        document.write('<style>.js-only { display: inline; }</style>');
+    </script>
+    
+    <div class="dialog-overlay" tabindex="-1" aria-hidden="true"></div>
+    
+    <script type="text/javascript" src="/static/js/Dialog.js?v=b89207e5"></script>
+	  
+            <div id="dialog-1" class="dialog" role="dialog" aria-modal="true" aria-labelledby="note-1" aria-describedby="note-body-1" aria-hidden="true">
+        <strong id="note-1">Footnote #1</strong>
+        <div id="note-body-1">Yes,
+this is me admitting I was wrong. I believe in complete transparency about this
+process so you have fair information on how to judge it.</div>
+        <button type="button" aria-label="Close footnote" class="close-dialog" id="close-dialog-1"> <i class="fa fa-times" aria-hidden="true"></i> </button>
+    </div>
+
+    <script>
+        var dialogOverlay = document.querySelector('.dialog-overlay');
+        var myDialog1 = new Dialog(document.querySelector('#dialog-1'), dialogOverlay);
+        myDialog1.addEventListeners('#open-dialog-1', '#close-dialog-1');
+    </script>
+      
+            <div id="dialog-2" class="dialog" role="dialog" aria-modal="true" aria-labelledby="note-2" aria-describedby="note-body-2" aria-hidden="true">
+        <strong id="note-2">Footnote #2</strong>
+        <div id="note-body-2">There were originally 117, but I
+grabbed an updated star catalog. That added some stars and at least one is
+slightly outside the 20LY limit, so minor concessions were made.</div>
+        <button type="button" aria-label="Close footnote" class="close-dialog" id="close-dialog-2"> <i class="fa fa-times" aria-hidden="true"></i> </button>
+    </div>
+
+    <script>
+        var dialogOverlay = document.querySelector('.dialog-overlay');
+        var myDialog2 = new Dialog(document.querySelector('#dialog-2'), dialogOverlay);
+        myDialog2.addEventListeners('#open-dialog-2', '#close-dialog-2');
+    </script>
+      
+            <div id="dialog-3" class="dialog" role="dialog" aria-modal="true" aria-labelledby="note-3" aria-describedby="note-body-3" aria-hidden="true">
+        <strong id="note-3">Footnote #3</strong>
+        <div id="note-body-3">Obviously, I'm not an automotive
+engineer, so this analogy might be completely rubbish.</div>
+        <button type="button" aria-label="Close footnote" class="close-dialog" id="close-dialog-3"> <i class="fa fa-times" aria-hidden="true"></i> </button>
+    </div>
+
+    <script>
+        var dialogOverlay = document.querySelector('.dialog-overlay');
+        var myDialog3 = new Dialog(document.querySelector('#dialog-3'), dialogOverlay);
+        myDialog3.addEventListeners('#open-dialog-3', '#close-dialog-3');
+    </script>
+      
+    
+    <!-- NoScript fallback for footnotes (Feature 002-footnote-noscript-fallback) -->
+    <noscript>
+      <aside class="footnotes" id="footnotes-section" aria-label="Footnotes">
+        <h2><a name="footnotes"></a>Footnotes</h2>
+        <ol>
+          
+          <li id="footnote-1">
+            Yes,
+this is me admitting I was wrong. I believe in complete transparency about this
+process so you have fair information on how to judge it.
+            <a href="#footnote-1-return" aria-label="Return to footnote 1 reference">
+              ↩ Return to text
+            </a>
+          </li>
+          
+          <li id="footnote-2">
+            There were originally 117, but I
+grabbed an updated star catalog. That added some stars and at least one is
+slightly outside the 20LY limit, so minor concessions were made.
+            <a href="#footnote-2-return" aria-label="Return to footnote 2 reference">
+              ↩ Return to text
+            </a>
+          </li>
+          
+          <li id="footnote-3">
+            Obviously, I'm not an automotive
+engineer, so this analogy might be completely rubbish.
+            <a href="#footnote-3-return" aria-label="Return to footnote 3 reference">
+              ↩ Return to text
+            </a>
+          </li>
+          
+        </ol>
+      </aside>
+    </noscript>
+    
+</body>
+</html>
+
+

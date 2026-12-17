@@ -1,0 +1,433 @@
+[%
+    title            = 'Major Tramp Freighter Blues Update!';
+    type             = 'articles';
+    slug             = 'major-tramp-freighter-blues-update';
+    include_comments = 1;
+    syntax_highlight = 1;
+    date             = '2026-12-17';
+    mathjax          = 0;
+    # facebook         = 'babylon.jpg'; # 1,200 x 628 pixels recommended, but can be smaller
+    # facebook_alt     = 'A cuneiform tablet with Babylonian numbers inscribed on it.';
+    USE Ovid;
+%]
+[% WRAPPER include/wrapper.tt blogdown=1 -%]
+
+{{TOC}}
+{{TAGS ai programming}}
+
+# Can AI Handle Legacy Code?
+
+TL;DR: yes.
+
+[I teach developers how to write production-quality code with AI](/paad/).
+That's a link to my online tutorial, but in reality, it can't answer the unique
+questions you have, and I've found that I have to go back to many of the teams
+I've taught and follow up to make sure they have all the support they need.
+They're often in the "AI-led engineering" mode, with all of its attendant
+failures. I teach them "engineering-led AI" and magical things happen.
+
+As a quick disclaimer, there are two things I _don't_ teach:
+
+* Vibe coding: known, pre-genAI, as "cowboy coding"
+* Loop engineering: current status still shows heavy bills, sometimes useless
+output, and terrible architecture.
+
+Maybe I'll write more about those later. For now, let's talk about a legacy
+project.
+
+[% INCLUDE include/image.tt
+   src      = "/static/images/tramp-freighter-french.png"
+   alt      = "A French dialog screen."
+   caption  = "Now available in French!"
+%]
+
+I built [Tramp Freighter Blues](/paad/tramp-freighter) entirely with AI. I had
+stopped working on it about seven months ago, considering the game largely
+"done." I used it as my flagship example during my training. A medium-sized
+project, about one hundred thousand lines of code, and easy to maintain.
+It's written in React and three.js, and uses Vite (technologies that I don't
+know). Developers in my classes would sometimes check out the codebase and report back
+that, yeah, they could maintain it.
+
+I also mentioned that, despite its size, it had no known bugs.
+
+Oops. It's true, there were no known bugs — to me. However, I hadn't turned on
+notifications, so about three weeks ago, I discovered that
+[myrrhlin](https://github.com/myrrhlin) had thoroughly play-tested the game and
+found a few issues, including one [NaN
+issue](https://github.com/Ovid/tramp-freighter/issues/57).[% Ovid.note("Yes,
+this is me admitting I was wrong. I believe in complete transparency about this
+process so you have fair information on how to judge it.") %]
+
+So, back to the drawing board. I got drawn back into the game, decided to
+experiment with images, and kept going.
+
+So what happens after seven months and 1,700 commits?
+
+We all know what happens with codebases, both human- and AI-written.
+
+* After months of not looking at it, you forget what's going on.
+* Requirements change, features interact, bugs accumulate.
+* Solid architectural decisions are no longer valid.
+
+# Let's Play a Game
+
+You have an old spaceship that's falling apart. You owe a loan shark 100,000
+credits. All you want to do is retire, but you have no idea how.
+
+Tramp Freighter Blues is a space trading and survival game, with 135 real stars
+within twenty light years of Sol.[% Ovid.note("There were originally 117, but I
+grabbed an updated star catalog. That added some stars and at least one is
+slightly outside the 20LY limit, so minor concessions were made.") %] There's a
+dynamic economy (no finding a single profitable trading run and relying on it),
+your spacecraft keeps falling apart, pirates and customs inspections are a
+constant problem, characters remember how you treated them, and more. All you
+want to do is retire, but you need to figure out how (I promise that last
+sentence isn't projecting!).
+
+So why did I build this? I spent over a year on a secret experiment, [seeing if
+I could write production-quality code without seeing the
+code](/articles/why-i-am-no-longer-reading-the-ais-code). I assumed I would fail
+— and I did fail many times along the way — but in the end, I took all of the
+lessons learned and decided to write this game to see if I could really pull
+this off.
+
+I chose a game because I've worked on games in the past and they're often a
+_nightmare_ of side-effects. Tweak one parameter and watch the balancing of the
+game fall apart. On an e-commerce site, creating a "related items" widget that
+customers don't like merely means switching it off. For a game, you might
+discover that a seemingly innocuous change to the price of fuel makes it
+mathematically impossible to win. Worse, you might not discover this until
+someone's spent twenty hours trying.
+
+## What is Production-Quality Code?
+
+There's no clear definition, so I'll give you a vague one:
+
+1. The software does what it's supposed to do
+2. A competent developer can understand and maintain it
+
+But what does that second point mean?
+
+Can I introduce a new feature without breaking existing ones? Can I change
+fundamental business rules without hunting throughout the codebase? Can I find
+and fix architecture issues? Can I protect existing user data in migrations? Do
+the tests provide real value?
+
+In the real world, both pre- and post-genAI, production-quality software can
+still have bugs and technical debt. The question isn't whether or not they
+exist. It's how well you can manage them.
+
+## 1,700 Commits Later (i.e., the Changes)
+
+This isn't everything, but since myrrhlin inspired me to keep going, here's
+where we are now:
+
+Feature            | April                     | December
+-------------------| --------------------------| ---------------------------------------------
+Languages          | English                   | Added French (more planned)
+Artwork            | None                      | All throughout the game
+Stars              | 117                       | 135 (grabbed an up-to-date star catalog)
+Architecture       | Game rules embedded in UI | Separated game rules from presentation
+Development checks | linting and formatting    | Additional type, duplication, and a11y checks
+Starting debt      | 10,000 credits            | 100,000 credits
+
+Some of those look trivial. Let's dig into why they're not.
+
+# You Just Multiplied by Ten, Right?
+
+Originally, you started out with 500 credits and 10K of debt. Honestly, those
+numbers felt tiny. Like, well, a game. But multiply them both by ten, 5K of
+credits and 100K of debt, and now it feels (to me) like it's more in line with
+what many of us might actually face. Maybe that's silly, but I wanted numbers
+that _resonated_.
+
+So just multiply all prices by 10. Easy-peasy. Grain, instead of 13 ₡ (credits)
+per unit, is now 130. Fuel, instead of 2 ₡, is now 20 ₡. Everything seemed more
+meaningful, impactful. The commodity prices, the outstanding debt, interest and
+repayments, job rewards and penalties, repair costs, bribes, rounding and
+numerical consistency, updating saved games, screen layout, test updates, and
+...
+
+Hmm, there's more here than I realized.
+
+I used the [Superpowers](https://github.com/obra/superpowers/) `/brainstorming`
+skill and it caught a lot of this up front. But not all. I used PAAD's
+`/pushback` on the resulting design document, along with judicious use of
+`/rethink` for more complicated topics. The Superpowers `/writing-plans` skill
+produced a plan that wasn't quite aligned, as caught by PAAD's `/alignment`
+check.
+
+Then came the implementation, and running `/agentic-review` over the result several
+times until I got it right (along with `/uat` runs, but that's a private skill):
+
+```
+*   0c5ca27f - Merge branch 'ovid/pricing' (2 weeks ago) <Ovid>
+|\
+| * 34958b57 - PAAD Reviews (2 weeks ago) <Ovid>
+| * 16856de7 - fix(ui): keep outcome and epilogue labels clear of their values (2 weeks ago) <Ovid>
+| * 425b4d95 - docs(uat): rescale note amounts and record scanner and version lessons (2 weeks ago) <Ovid>
+| * ce2ad0c0 - docs(backlog): two pre-existing label layout bugs found in UAT (2 weeks ago) <Ovid>
+| * 9e52e43c - fix(achievements): group digits in progress counts (2 weeks ago) <Ovid>
+| * e8645827 - chore: bump version to 6.0.0 for the x10 credit scale (2 weeks ago) <Ovid>
+| * 5039b84f - refactor(danger): compute the failed-bribe total in one place (2 weeks ago) <Ovid>
+| * fcc7a48e - fix(save): narrow saved prices before reusing them (2 weeks ago) <Ovid>
+| * bf55bbd9 - docs(cargo): match the formatStackQtyAndPrice example to its output (2 weeks ago) <Ovid>
+| * 0a37b0d7 - docs(backlog): note that entries before the x10 rescale use the old credit scale (2 weeks ago) <Ovid>
+| * 82415336 - test: stop assuming a comma thousands separator in credit assertions (2 weeks ago) <Ovid>
+| * 907ca4d4 - fix(save): price commodities missing from a loaded price snapshot (2 weeks ago) <Ovid>
+| * b856899e - fix(achievements): format Credits Earned as a credit amount (2 weeks ago) <Ovid>
+| * eb7a76ec - docs: point at SAVE_FORMAT_VERSION instead of quoting a stale literal (2 weeks ago) <Ovid>
+| * 9debf987 - fix(dialogue): group Dr. Kim's emergency loan amount like the other lenders (2 weeks ago) <Ovid>
+| * 11079b19 - refactor(danger): compute pirate counter-proposal credits in one place (2 weeks ago) <Ovid>
+| * 104a57e2 - style: keep x10 credit amounts readable in finance and inspection panels (2 weeks ago) <Ovid>
+| * 76670885 - feat(ui): format every credit amount through formatCredits (2 weeks ago) <Ovid>
+| * de2e3c71 - feat(save): migrate 5.0.0 saves to the x10 credit scale (2 weeks ago) <Ovid>
+| * d994fbfc - feat(economy): scale credit amounts in narrative data, dialogue, comments and docs (2 weeks ago) <Ovid>
+| * 693330a9 - feat(economy): multiply every credit constant by 10 (2 weeks ago) <Ovid>
+| * 5c63d153 - test: guard the cash-to-price and cargo-to-threat ratios (2 weeks ago) <Ovid>
+| * 85e2e538 - docs: plan for the x10 credit scale, with pushback and alignment fixes (2 weeks ago) <Ovid>
+| * 820a8e94 - docs: complete the credit-scale design and migrate old saves (2 weeks ago) <Ovid>
+| * d722d44d - docs: design for scaling all credit values by 10 (2 weeks ago) <Ovid>
+|/
+```
+
+While digging into this, I discovered that I had some balancing issues for jobs and pirate encounters.
+
+```
+*   004363bc - Merge branch 'ovid/job-failures' (2 weeks ago) <Ovid>
+|\
+| * 63ce5fa2 - docs(uat): note how to re-roll a seeded pirate negotiation (2 weeks ago) <Ovid>
+| * 0db58511 - docs(review): agentic review of job cargo and pirate losses (2 weeks ago) <Ovid>
+| * 6fce7045 - fix(danger): the credit-demand dialogue no longer denies carrying cargo (2 weeks ago) <Ovid>
+| * bac5406d - docs(backlog): remove the two job cargo loss entries this fixes (2 weeks ago) <Ovid>
+| * 5adaef39 - fix(save): narrow unvalidated cargo and job quantities when grandfathering short jobs (2 weeks ago) <Ovid>
+| * d098fa68 - fix(save): keep jobs that old saves left short deliverable (2 weeks ago) <Ovid>
+| * a6eef39f - feat(danger): warn which jobs Dump Cargo would fail (2 weeks ago) <Ovid>
+| * ac497849 - fix(danger): a failed medicine claim demands credits when the cargo share is nothing (2 weeks ago) <Ovid>
+| * 35e6ca66 - fix(danger): describe the counter-offer by its own cargo share (2 weeks ago) <Ovid>
+| * b1e3a4d4 - fix(danger): pirates demand credits when their cargo share is under a unit (2 weeks ago) <Ovid>
+| * a0f057bf - fix(missions): a delivery job needs its full cargo aboard (2 weeks ago) <Ovid>
+| * c943d134 - fix(danger): pirate tribute spares job cargo; Dump Cargo does not (2 weeks ago) <Ovid>
+| * d833ab0e - refactor(cargo): share one integer rounding rule for percentage losses (2 weeks ago) <Ovid>
+| * 3963c0c4 - docs(plans): pushback and alignment fixes for job cargo and pirate losses (2 weeks ago) <Ovid>
+| * ab83e261 - docs(plans): implementation plan for job cargo and pirate losses (2 weeks ago) <Ovid>
+| * c6d02b7f - docs(plans): pushback on job cargo and pirate losses (2 weeks ago) <Ovid>
+| * 4f2ef97f - docs(plans): job cargo and pirate losses design (2 weeks ago) <Ovid>
+|/
+```
+
+And then I experimented with NPC images and they made such a dramatic impact
+that I took the time to add images throughout. And also dialogue fixes. And
+architectural reviews, and, and, and ...
+
+[% INCLUDE include/image.tt
+   src      = "/static/images/landing-page-french.png"
+   alt      = "The French version of the landing page"
+   caption  = "The new landing page, with background image, in French."
+%]
+
+The codebase increased almost 50% in size in that time.
+
+# Architecture: the Quiet Killer
+
+In the git history, you'll notice I regularly merge `ovid/architecture`
+branches, where I used the `/agentic-architecture` skill to find technical debt
+and used `/fix-architecture`. Many developers are using PAAD's "per-feature"
+loop. Some are using the `/test-roadmap` skill ([which has the annoying habit of
+finding zero-day
+exploits](/articles/i-keep-accidentally-finding-zero-day-exploits)) to build out
+their entire test suite, even for untested legacy codebases. Those teams that
+have drunk the PAAD Kool-Aid have accelerated their development quite nicely,
+but other teams ... are going to be part of my New Year's 2027 resolution.
+
+But in working with all of these teams, I find that most are not using the
+`/agentic-architecture` skill yet. That's a problem.
+
+Imagine you have designed the world's most amazing car — but only the exterior.
+Everyone, based on your promises, wants to buy it. So you hire world-class
+experts to design the brakes, engine, drivetrain, and so on. They do their
+amazing work, but in isolation, and in trying to integrate it, they have to make
+small compromises. Maybe the drivetrain can't handle the engine's torque. Maybe
+the brakes don't quite fit.[% Ovid.note("Obviously, I'm not an automotive
+engineer, so this analogy might be completely rubbish.") %] So little
+compromises get made and in software, we call that "technical debt." But unlike
+cars, the "chassis" of the software can change all the time and we keep cramming
+in new features every week.
+
+Vibe coding (a.k.a. "prompt and pray") accumulates technical debt very quickly.
+Spec-driven development accumulates it more slowly. PAAD slows this down even
+more, giving you a fighting chance to manage it. But if you're not regularly
+reviewing your architecture (manually or via `/agentic-architecture`), your
+software is still degrading and that degradation _accelerates_. Why? Because the
+degraded software is the pattern on top of which the newer features are modeled.
+
+When Tramp Freighter Blues first hit about 75K LOC in February of this year
+(2026), I was finding that, despite my discipline, it was getting harder and
+harder to add new features. Even simple features were taking forever.
+
+I thought, perhaps, that I had reached AI's limit, but I realized that humans
+have this same issue: as codebases grow, it's often hard to add new features ...
+because they have to work around architectural limitations. I decided to do a
+deep dive into architecture and the original version of the
+`/agentic-architecture` skill was born. After multiple branches of architecture
+fixes were put in place, features became easy to add again!
+
+# Parlez-vous français ?
+
+Adding i18n was a challenge. If a system isn't designed for it up front, it's a
+nightmare.
+
+- Extracting user-facing strings.
+- Translating branching dialogue and narrative content.
+- Handling dynamic values and grammatical differences.
+- Accommodating longer text in constrained interfaces.
+- Detecting browser language and supporting manual selection.
+- Ensuring that future development doesn't silently introduce untranslated strings.
+
+For French, in particular, when speaking to an NPC, if your reputation increases
+enough, they switch from the formal "you" (_vous_) to the informal (_tu_).
+That means the verbs are now conjugated differently. And because the game has no
+concept of gender, much of the text had to be reworded to avoid addressing the
+player by the wrong gender.
+
+This was, by far, the largest PR I put into the game. Over 500 files, about 30K
+lines of changes, and multiple rounds of `/agentic-review`. I experimented with
+[Claude Code's `/goal` feature](https://code.claude.com/docs/en/goal) to make
+this happen, after a lot of time `/brainstorming` and pushing back on the plan.
+I overreached and consider French to be "alpha" quality, but I'm happy to have it
+out there as a start.
+
+# Conclusion
+
+Yup. Lots of work. Lots of fun. And once again, solid evidence that a legacy
+codebase can be maintained with PAAD. And I make everything public, so you can
+judge for yourself if I'm telling the truth, rather than just taking my word for
+it. What follows, aside from the opening paragraph, is generated by Claude. It
+also shows things I missed, but I'm leaving it so you can see for yourself what
+did and did not work.
+
+---
+
+# The Three-Week "Sprint"
+
+So in the last three weeks, while sitting alone in hotel rooms at night (long
+story; I travel a lot), what did I get done while picking up this legacy
+codebase? (In other words, what did I get done, part-time, during this time?)
+
+The following is written by Claude.
+
+This compares two versions of Tramp Freighter Blues:
+
+- **June:** `c63dee38`, 5 June 2026
+- **December:** `34a16a73`, 17 December 2026
+
+Work stopped after the June commit and resumed on 24 November, so everything
+between the two versions was done in just over three weeks. That is 1,725
+commits, made on 21 different days.
+
+Both versions were measured with the same tools, in temporary clones. Both full test suites passed twice.
+
+## The numbers
+
+| Metric | June | December |
+|---|---|---|
+| Application lines of code (JS/JSX) | 31,034 | 36,293 (+17%) |
+| Test lines of code (JS/JSX) | 66,477 | 93,548 (+41%) |
+| Automated tests | 4,393 | 7,725 (+76%) |
+| Property-based tests | 467 | 455 |
+| Generated cases per run | 50,275 | 56,124 |
+| Branch coverage | 88.2% | 95.1% |
+| Code duplication (application) | 3.20% | 0.94% |
+| Highest cyclomatic complexity (top three) | 88, 48, 38 | 76, 62, 42 |
+| Functions with complexity over 20 | 22 of 2,095 | 20 of 2,741 |
+| Largest logic files (lines of code) | 1,318 / 1,230 / 784 | 1,591 / 1,052 / 1,002 |
+| Lint violations, each version's own rules | 0 | 0 |
+| Lint violations, December's rules | 749 | 0 |
+| Type errors, December's settings | 3,555 | 0 |
+
+## Reading them fairly
+
+**Application size.** The line counts leave out blank lines, comments, CSS and
+translations. Leaving out translations favors December: 3,661 lines of English
+text now live in the translation files, and much of that text was counted as
+code in June. Real growth is somewhat above 17%.
+
+**Number of tests.** The total rose 76%, but the number of test blocks in the source rose only about 39%, from 4,164 to 5,802. Much of the rest is one test repeated over a table of inputs. Many of the new tests also check code conventions, such as how CSS classes are used, rather than gameplay.
+
+**Lint.** Each version passes its own rules, so "0 to 0" hides the real change, which is that the rules got stricter. Checked against December's rules, June has 749 violations. Of those, 641 concern import style or magic numbers, not bugs. Inline lint suppressions in `src` rose from 3 to 7.
+
+**Type errors.** June had no type checking. Most of its 3,555 errors are probably missing annotations rather than bugs, though nobody has sorted through them.
+
+**Large files.** This did not improve. `game-coordinator.js` grew 29%, from 1,230 to 1,591 lines, and the number of logic files over 500 lines went from 7 to 13. The median logic file did shrink, from 102 to 70 lines.
+
+**Complexity.** The share of functions with complexity over 20 fell, but the worst ones are still very complex. The second-worst, `addStateDefaults`, went from 48 to 62.
+
+**CSS.** It is counted separately: 9,098 lines in June, 8,832 in December. The 35 global stylesheets became 61 CSS Modules and two global files, `base.css` and `variables.css`. CSS Modules are a common React convention, though not the only one. They keep class names from colliding, but they do not stop inheritance or element selectors from crossing between components. The test setup turns the scoping off, so the tests do not prove the isolation.
+
+## What the numbers establish
+
+- Far more of the code runs under test. The biggest gain is in the UI: branch coverage in `src/features` went from 76% to 90.5%.
+- There is much less copy-pasted application code.
+- December meets stricter rules than June did, including full type checking.
+
+## What they don't establish
+
+They do not show that the game is correct, fun or balanced, or that it has fewer bugs than it did in June. Coverage records that a line ran. It does not record that anyone checked the result.
+
+Three examples from this codebase show the difference.
+
+### 100% branch coverage on a feature that never worked
+
+The `lucky_ship` quirk is meant to give the player a small chance of surviving a failed combat roll. In June it reused the roll that had just failed. That number was always too high to pass the quirk's much lower threshold, so the quirk could never trigger.
+
+Simulating 150,000 combat rolls against June's code, across a range of karma and both enemy strengths the game used, gave 81,538 failures. The quirk rescued none of them.
+
+Even so, `combat.js` had 100% branch coverage. Its tests reached the rescue by setting the enemy's strength modifier to `1.0`, which made normal success impossible, and passing in a very low roll. The only value the game itself ever set was `0.1`. The tests proved that the branch worked when reached, but not that the game could reach it.
+
+Fixed in `f9240706`.
+
+### A bug on a line that ran 782 times
+
+Moving mission cargo into the hidden hold dropped its mission ID. The goods then counted as ordinary cargo with no price, and selling them corrupted the player's credits.
+
+The faulty code ran 782 times in each run of June's test suite. No test checked that the mission ID survived.
+
+Fixed in `8ff12efa`.
+
+### A property test that never calls the game's cargo code
+
+`hidden-cargo-separation.property.test.js` is meant to show that hidden cargo stays separate from regular cargo. It assigns two arrays to the game state, reads them back, and confirms that they are different arrays.
+
+To check it, both cargo-moving functions were changed to throw an error. The test still passed. Other tests did catch the breakage, with 35 failures in December, so the code is covered. It just isn't covered by the test named for it.
+
+This test was still in the December version and I didn't discover it until writing this article. It is now fixed.
+
+## Property-based testing
+
+An ordinary test checks one example: with these credits and this cargo, this purchase is refused. A property-based test states a rule and lets fast-check generate inputs that try to break it. That suits a game in which hull, fuel, credits, cargo, karma and reputation combine in more ways than anyone could list by hand.
+
+The number of property tests fell slightly, from 467 to 455. The improvement is in what the newer ones check.
+
+**A button agrees with its action.** The interface asks the game "can I do this?" to decide whether a button is enabled. `check-matches-action.property.test.js` generates game states and verifies that the answer matches what happens when the action runs. It covers 24 pairs of checks and actions, most of them with 300 generated cases. A further test fails if someone adds a new check without pairing it with its action or recording why it is exempt.
+
+**Cargo is never created or destroyed.** `cargo-storage-conservation.property.test.js` makes 8 to 16 random store and retrieve moves, some of them invalid. After every move it confirms that the total is unchanged, that mission cargo has not reached storage, and that storage is within its limit.
+
+Both also guard against passing for no reason. The first fails if its inputs never produce both an allowed and a refused result. The second fails if storage never reaches its limit. Without guards like these, a property test can pass because its inputs never reached the interesting case.
+
+The 56,124 generated cases are not 56,124 distinct game states. Some properties pick 100 times from about a dozen values, so they repeat themselves. Most vary a few fields rather than playing through a sequence of moves. Passing means that no counterexample was found among the inputs tried, not that none exists.
+
+## What would be stronger evidence
+
+Mutation testing would address the gap directly: break the code automatically in many small ways and count how often a test fails. Here it has only been done by hand, for the cargo moves described above.
+
+## How it was measured
+
+- **Lines of code:** cloc 2.06 on tracked files. Translations (`src/i18n/locales`) are excluded. Game data is included in the application total and excluded from the largest-file figures. December's 589 lines of TypeScript type declarations are not in its total.
+- **Tests and coverage:** Vitest 1.6.1 with its v8 coverage. With translations and game data left out, branch coverage is 87.3% in June and 94.9% in December.
+- **Property-based tests:** counted as they ran, by wrapping fast-check's `assert`. A test counts if it called `assert`. A generated case is one execution of a property.
+- **Duplication:** jscpd 5.4.3 with the project's December settings (40-token minimum), excluding game data, translations and CSS. The tests contain far more duplication than the application: 27% in June and 20% in December.
+- **Complexity:** cyclomatic complexity from ESLint 9.39.1, over everything in `src`, with inline suppressions ignored.
+- **Lint under December's rules:** `src` and `tests`, using December's ESLint configuration and plugins.
+
+[%- END %]
