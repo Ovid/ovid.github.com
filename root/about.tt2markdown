@@ -1,129 +1,189 @@
 [%
     title            = 'Who is Ovid?';
-    description      = 'Curtis “Ovid” Poe helps companies use AI to build software they can still maintain in three years. Named for Samuel Butler, on machines that outpace us.';
+    description      = 'Curtis “Ovid” Poe advises companies on AI strategy and governance and teaches developers how to write production-quality software with AI.';
     identifier       = 'about';
     USE Ovid;
 %]
 [% WRAPPER include/wrapper.tt blogdown=1 -%]
 
-Not the Roman poet, though I enjoy his work. I'm Curtis Poe, and online I go
-by Ovid.
+Presumably you're not looking for the Roman poet (though I'm rather fond of
+his work). My name is Curtis Poe, but I'm better known online as Ovid.
 
-In 1863, Samuel Butler looked at the machines of his day and saw something
-evolving faster than we were. His conclusion, in [*Darwin among the
-Machines*](https://en.wikisource.org/wiki/Darwin_among_the_Machines): *"war to
-the death should be instantly proclaimed against them. Every machine of every
-sort should be destroyed by the well-wisher of his species."*
+In 1863, a gentleman by the name of Samuel Butler noticed that machines were
+evolving considerably faster than we were and, in an article entitled
+[*Darwin among the Machines*](https://en.wikisource.org/wiki/Darwin_among_the_Machines),
+suggested that *"war to the death should be instantly proclaimed against them.
+Every machine of every sort should be destroyed by the well-wisher of his
+species."*
 
-I disagree with the conclusion. I don't disagree with the observation.
+I think he was wrong about the war. I'm less sure about the machines.
 
-I help companies use AI to build software they can still maintain in three
-years.
+Much of my work today involves advising the C-suite on AI strategy and
+governance. I also teach software developers how to write production-quality
+code with AI.
 
-Most teams I work with have the same problem, and it isn't speed. The assistant
-does what you ask, every time, and the sum of all those reasonable answers is a
-codebase carrying debt nobody chose to accept. Skip the review and you're still
-responsible — "human in the loop" becomes "human in the noose."
+What's production-quality code? Well, amongst other things, I'd like you to
+be able to maintain it three years from now.
 
-So I work the other way round: **engineering-driven AI, not AI-driven
-engineering.** You see what the AI is about to do while you can still change it,
-and you make the decisions. That is the difference between living among the
-machines and being run by them.
+Let's say you ask your AI to add a feature to your software. It does so, you
+review the code, the tests pass, and you're happy with the result. Repeat
+this a few hundred times and you might discover that you have a rather
+impressive amount of technical debt, but you'd be hard-pressed to point to
+any particular feature where you would have rejected the code.
+
+Now imagine how much fun you're going to have if you're *not* reviewing the
+code. You're still responsible for it. I've referred to this as going from
+"human in the loop" to "human in the noose."
+
+I advocate **engineering-driven AI, not AI-driven engineering**. Amongst other
+things, this means finding out what your AI intends to do *before* it does
+it, while it's still relatively cheap to change your mind.
 
 # PAAD
 
-For the past year and a half I have been working out how to do that in
-practice, and writing it down as I went. The result is
-[PAAD](https://github.com/Ovid/paad), a set of AI skills that encode the
-disciplines that survived contact with real projects: pushback on your specs,
-alignment checks on your tasks, architecture reviews, and the ongoing habits
-that stop a codebase decaying under you.
+For the past year and a half, I've been trying to figure out how to do the
+above. As it turns out, having spent decades writing software was rather
+handy.
 
-It is free, MIT-licensed, and there is no signup and nothing for sale. It is
-also early. I would rather you judge it by reading it than by taking my word
-for it.
+Consider how much effort we go through to ensure that the software *humans*
+write is fit for purpose. We write tests, have code reviews, CI/CD pipelines,
+QA departments, user acceptance testing, and so on. We even have an entire
+discipline, IT service management (ITSM), part of whose job is dealing with
+the mess we've made despite all of the above.
 
-# Proof by building
+In security, we refer to this approach as "defense in depth."
 
-I don't think you should trust anyone's advice about AI-assisted development
-who isn't shipping something with it.
+Why on earth would we expect to be able to dispense with it when writing
+software with AI?
 
-[Tramp Freighter Blues](/projects) is a browser-based space trading game —
-roughly 100K lines of code (30K code and 70K tests). It was the proving
-ground, and the four failures I kept hitting while building it are the
-disciplines that became [PAAD](/paad/).
+[PAAD](https://github.com/Ovid/paad) is a collection of AI skills I've
+written to address many of the problems I kept running into trying to write
+production-quality software with AI. For example, you can have your AI review
+your specification and push back on it. Once you've broken the work down
+into tasks, you can have it check that completing those tasks will actually
+satisfy the specification (you'd be surprised). You can also have it review
+your architecture as your software evolves.
 
-[Ananta](/projects) came out of the same work: an answer to RAG's lossiness,
-where the AI reads your documents directly and writes code to search and
-cross-reference them instead of guessing from retrieved fragments.
+It's still early days for PAAD. It's free, MIT-licensed, and you don't have
+to sign up for anything. In fact, if you're curious as to whether or not
+there's any merit to what I'm saying, you can simply read the skills.
 
-[The Extraction Index](/projects) is the odd one out — an interactive world map
-scoring how much value countries extract from their own populations through
-entirely legal channels.
+# What I've built
 
-All three, and what each one taught me, are on the [projects
-page](/projects).
+I'd be rather wary of anyone offering to teach me how to write software with
+AI if they weren't actually shipping software written with AI.
 
-# The belief
+[Tramp Freighter Blues](/projects) is a browser-based space trading game
+weighing in at around 100,000 lines of code (roughly 30,000 lines of game
+code and 70,000 lines of tests).
 
-Think about how we already build software with humans. We write tests, do code
-reviews, run CI/CD, have QA, run user acceptance testing, and still need ITSM
-to clean up the mess when bugs make it through. We don't trust any single step.
-We apply defense in depth.
+I chose a game because I've worked on games in the past and they're often a
+*nightmare* of side effects. Tweak one parameter and watch the balancing of
+the game fall apart. You can have a perfectly good test suite demonstrating
+that every part of your game works as advertised and wind up with a lousy
+game.
 
-Why would we treat AI any differently?
+That's the project I used to develop PAAD. Every time the AI fell flat on
+its face, I'd try to figure out why, ask myself how I'd deal with the
+problem if a developer on my team had done the same thing, and write it
+down. Four problems kept cropping up over and over again. The four
+disciplines I used to address them gave [PAAD](/paad/) its name.
+
+[Ananta](/projects) grew out of the same work. If you have a large
+collection of documents you'd like to ask an AI questions about, a common
+approach is to break the documents up into little pieces, try to figure out
+which pieces are relevant to your question, and pass those to the AI.
+
+What if you get that last bit wrong? How's the AI supposed to know what you
+didn't show it?
+
+With Ananta, the AI has access to the documents and can write code to search
+and cross-reference them. In one demo, I had it read seven novels and it
+found a continuity error between two of them.
+
+[The Extraction Index](/projects) has absolutely nothing to do with software
+development. I was interested in how much value countries extract from their
+own populations via perfectly legal means. The result is an interactive map
+of the world scoring countries on how well they do this (for some value of
+"well").
+
+You can read more about all three and what I learned building them on my
+[projects page](/projects).
 
 # Before AI
 
-I have been building software for decades. I designed
-[Corinna](https://github.com/Ovid/Cor), the object system that became Perl's
-`class` syntax in 5.38. I wrote [*Beginning
-Perl*](https://www.amazon.com/Beginning-Perl-Curtis-Poe/dp/1118013840/) and
-co-wrote [*Perl
-Hacks*](https://www.amazon.com/Perl-Hacks-Programming-Debugging-Surviving/dp/0596526741/)
-with Damian Conway and chromatic. I have keynoted conferences and corporate
-events across Europe and the US.
+I've been writing software for decades. If you're a Perl developer and
+you've used the `class` syntax introduced in Perl 5.38, I designed
+[Corinna](https://github.com/Ovid/Cor), the object system that led to that
+syntax.
+
+I wrote [*Beginning Perl*](https://www.amazon.com/Beginning-Perl-Curtis-Poe/dp/1118013840/)
+and co-wrote [*Perl Hacks*](https://www.amazon.com/Perl-Hacks-Programming-Debugging-Surviving/dp/0596526741/)
+with Damian Conway and chromatic. I've also been invited to keynote
+conferences and corporate events across Europe and the US.
+
+While I work with a variety of programming languages, if your company makes
+heavy use of Perl, there's a good chance your developers already know me by
+reputation.
 
 # What I get hired for
 
-**Teams adopting AI coding agents.** Putting review gates at the points where
-AI work actually goes wrong, rather than everywhere or nowhere.
+**Helping executives develop an AI strategy.** I can tell you quite a bit
+about what AI can and can't do today. Unfortunately, if you're putting
+together a three-year strategy, you'd probably like to know what it can and
+can't do three years from now.
 
-**Codebases that got fast and then got scary.** Architecture review, debt
-triage, and a plan you can actually execute.
+So would I.
 
-**Legacy systems nobody wants to touch.** I like rebuilding legacy systems the
-same way my friend James loves rebuilding old cars. See [The Tyranny of
-Budgets](/articles/the-tyranny-of-budgets) for how that usually goes.
+What happens to your strategy if access to the AI you're relying on becomes
+severely restricted? What if governments decide to heavily regulate your use
+of it? Who in your company owns the risk? I've written a bit about this in
+[How to Build an AI Strategy When You Can't Predict AI](/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai).
 
-**Agile that isn't working.** Usually it isn't agile that failed.
+**Teaching developers how to use AI coding agents.** One of the first things
+I'll often do is look at the instruction files your AI reads before it
+starts working on your code. They're frequently out of date and sometimes
+flat-out wrong. In the latter case, you can have a devil of a time figuring
+out why your AI keeps making the same mistake when you've explicitly
+instructed it to do so. See [Ovid in the Trenches](/articles/ovid-in-the-trenches).
 
-I work in many areas, but if it's Perl-related and your company uses Perl
-heavily, there's a good chance your employees already know me by reputation.
+**Figuring out what to do about all that code you wrote with AI.** If you
+were delighted with how quickly you were getting features out the door six
+months ago and are now getting rather nervous about making changes to the
+code, I can review your architecture and help you figure out which bits of
+technical debt you need to pay down, which you can live with, and how to go
+about it.
+
+**Rescuing legacy systems.** My friend James loves rebuilding old cars. I
+feel much the same way about legacy software. If you're curious as to how
+companies wind up with software they're afraid to touch, you might enjoy
+[The Tyranny of Budgets](/articles/the-tyranny-of-budgets).
+
+**Figuring out why agile isn't working for you.** In my experience, it's
+usually not agile that's failed.
 
 # WildAgile
 
-[WildAgile](/wildagile) is my attempt to return agile to its agile roots. I
-sent it to [Alistair
-Cockburn](https://en.wikipedia.org/wiki/Alistair_Cockburn), one of the founders
-of the modern agile movement, and he replied (quoting with permission):
+[WildAgile](/wildagile) is my attempt to get agile back to its roots. I
+sent it to [Alistair Cockburn](https://en.wikipedia.org/wiki/Alistair_Cockburn),
+one of the founders of the modern agile movement. Here's part of his reply,
+quoted with permission.
 
 > I think you should continue with what you're doing, and get more companies to
 > go along, that will be really great for the world.
 
-# A few things I have been hired for
+# Other things I've been hired for
 
 * Building software development teams.
-* [Corporate event keynotes](/publicspeaking).
-* Seminars to help companies transition to agile ([sneak
+* [Keynoting corporate events](/publicspeaking).
+* Giving seminars to help companies transition to agile ([sneak
   preview](https://www.youtube.com/watch?v=kKOqOMqp7wQ)).
 * [Rescuing legacy codebases](/articles/a-simple-way-to-fix-legacy-code).
 * [Rebuilding or fixing test suites](/articles/zen-of-test-suites).
-* In-house [A/B testing](https://en.wikipedia.org/wiki/A/B_testing)
-  (proprietary).
-* [Pharmaceutical ETL
-  systems](https://en.wikipedia.org/wiki/Extract,_transform,_load)
-  (proprietary).
+* Building in-house [A/B testing](https://en.wikipedia.org/wiki/A/B_testing)
+  software (proprietary).
+* Building [ETL systems](https://en.wikipedia.org/wiki/Extract,_transform,_load)
+  for the pharmaceutical industry (proprietary).
 * [Real-time bidding](https://en.wikipedia.org/wiki/Real-time_bidding)
   (proprietary).
 
@@ -136,8 +196,11 @@ of the modern agile movement, and he replied (quoting with permission):
 
 # Get in touch
 
-My [articles](/articles) are the fastest way to work out whether I'm a fit for
-what you need. If I look like one, [email
-me](mailto:curtis.poe@gmail.com) and let's discuss it.
+If you're thinking of hiring me, I'd suggest reading a few of my
+[articles](/articles) first. That should give you a fairly good idea of how
+I approach problems and whether or not you'd want me working on yours.
+
+If you do, [drop me an email](mailto:curtis.poe@gmail.com) and tell me what
+you're trying to figure out.
 
 [%- END %]
