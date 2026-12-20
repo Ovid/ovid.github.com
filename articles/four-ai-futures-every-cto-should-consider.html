@@ -1,0 +1,715 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Immediate theme application to prevent flash of white
+    (function() {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}  // throws when site data is blocked
+      const theme = saved ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+    <!-- Google tag (gtag.js) — skipped on localhost so dev browsing doesn't skew stats -->
+  <script>
+    if (location.hostname === 'curtispoe.org' || location.hostname.endsWith('.curtispoe.org')) {
+      const gaTag = document.createElement('script');
+      gaTag.async = true;
+      gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-BVDP76N9NB';
+      document.head.appendChild(gaTag);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BVDP76N9NB');
+    }
+  </script>
+  
+  <!-- Facebook -->
+
+  <meta property="fb:app_id" content="329861788447703">
+  
+  <meta property="og:image" content="https://curtispoe.org/static/images/facebook/ovid-facebook.jpg">
+  <meta property="og:image:alt" content="A black and white image of the author, Curtis “Ovid” Poe.">
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:url" content="https://curtispoe.org/articles/four-ai-futures-every-cto-should-consider">
+  
+  <meta property="og:title" content="Four AI Futures Every CTO Should Consider">
+  <meta property="og:description" content="I simulated 2,000 possible AI futures and discovered how easily a company could get its predictions right and its decisions wrong.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://curtispoe.org/articles/four-ai-futures-every-cto-should-consider">
+  
+
+  <!-- Basic Page Needs -->
+  <meta charset="utf-8">
+  <title>Four AI Futures Every CTO Should Consider</title>
+  <meta name="description" content="I simulated 2,000 possible AI futures and discovered how easily a company could get its predictions right and its decisions wrong.">
+  <meta name="author" content="Curtis Poe">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my technical blog" href="https://curtispoe.org/article.rss">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my personal blog" href="https://curtispoe.org/blog.rss">
+
+  <!-- Mobile Specific Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/normalize.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/skeleton.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/main.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/dialog.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/image.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/collapsible.css?v=b89207e5">
+  <link rel="stylesheet" href="/static/css/dark-mode.css?v=b89207e5">
+  <script src="/static/js/dark-mode.js?v=b89207e5" defer></script>
+  <script src="/static/js/code-scroll.js?v=b89207e5" defer></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/prism.css?v=b89207e5"/>
+    
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  
+
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-row">
+        <a class="wordmark" href="/">Curtis “Ovid” Poe <i>— Politics, programming, and prose</i></a>
+        <div class="masthead-tools">
+  <span id="wasm_search"></span>
+  <!-- Note the usage of `type=module` here as this is an ES6 module -->
+  <script type="module">
+    // Use ES module import syntax to import functionality from the module
+    // that we have compiled.
+    //
+    // Note that the `default` import is an initialization function which
+    // will "boot" the module and make it ready to use. Currently browsers
+    // don't support natively imported WebAssembly as an ES module, but
+    // eventually the manual initialization won't be required!
+    // import { search, default as init } from './tinysearch_engine.js';
+    import { search, default as init } from '/static/js/search/tinysearch_engine.js';
+    window.search = search;
+
+    async function run() {
+      // First up we need to actually load the wasm file, so we use the
+      // default export to inform it where the wasm file is located on the
+      // server, and then we wait on the returned promise to wait for the
+      // wasm to be loaded.
+      //
+      // Note that instead of a string here you can also pass in an instance
+      // of `WebAssembly.Module` which allows you to compile your own module.
+      // Also note that the promise, when resolved, yields the wasm module's
+      // exports which is the same as importing the `*_bg` module in other
+      // modes
+      await init({ module_or_path: '/static/js/search/tinysearch_engine_bg.wasm' });
+    }
+
+    run();
+  </script>
+
+  <script>
+    // And afterwards we can use all the functionality defined in wasm.
+    //
+    // The result count goes to a role="status" region rather than making the
+    // <ul> live: rebuilding a live list announces noise, and zero results
+    // announced nothing at all (WCAG 4.1.3).
+    function clearSearch() {
+      document.getElementById("results").replaceChildren();
+      document.getElementById("search-status").textContent = "";
+    }
+
+    function doSearch() {
+      const value = document.getElementById("demo").value.trim();
+      const ul = document.getElementById("results");
+      const status = document.getElementById("search-status");
+      if (value === "") {
+        clearSearch();
+        return;
+      }
+
+      const results = search(value, 5);
+      ul.replaceChildren();
+
+      for (const [title, url] of results) {
+        const li = document.createElement("li");
+        const elemlink = document.createElement('a');
+        elemlink.innerHTML = title;
+        elemlink.setAttribute('href', url);
+        li.appendChild(elemlink);
+        ul.appendChild(li);
+      }
+      if (results.length === 0) {
+        const li = document.createElement("li");
+        li.className = "no-results";
+        li.textContent = "No results";
+        ul.appendChild(li);
+      }
+      status.textContent = results.length === 0 ? "No results"
+                         : results.length === 1 ? "1 result"
+                         : `${results.length} results`;
+    }
+
+    function wireSearch() {
+      const box = document.getElementById("search");
+      const input = document.getElementById("demo");
+      input.addEventListener("input", doSearch);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          clearSearch();
+        }
+      });
+      // Close the panel once focus leaves the search box and its results,
+      // so it cannot sit over whatever the user tabs to next (WCAG 2.4.11).
+      box.addEventListener("focusout", (e) => {
+        if (!box.contains(e.relatedTarget)) clearSearch();
+      });
+      // Safari does not focus a link on mousedown, so the input would blur
+      // with no relatedTarget and the list would vanish before the click
+      // lands. Keeping focus in the input lets the click navigate.
+      document.getElementById("results").addEventListener("mousedown", (e) => e.preventDefault());
+    }
+	// https://stackoverflow.com/questions/47879864/how-can-i-check-if-a-browser-supports-webassembly#:~:text=There%20are%20a%20few%20ways,js).
+	const wasm_supported = (() => {
+		try {
+			if (typeof WebAssembly === "object"
+				&& typeof WebAssembly.instantiate === "function") {
+				const module = new WebAssembly.Module(Uint8Array.of(0x0, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00));
+				if (module instanceof WebAssembly.Module)
+					return new WebAssembly.Instance(module) instanceof WebAssembly.Instance;
+			}
+		} catch (e) {
+		}
+		return false;
+	})();
+    if (!wasm_supported) {
+      // don't even show them the search box if they don't have web assembly
+      // document.getElementById("wasm_search").innerHTML = "Your browser does not support WebAssembly. Please use a modern browser.";
+    }
+    else {
+      document.getElementById("wasm_search").innerHTML = '<div id="search"><label class="visually-hidden" for="demo">Search this site</label><input type="search" id="demo" placeholder="Search" autocomplete="off"><ul id="results"></ul><p id="search-status" class="visually-hidden" role="status"></p></div>';
+      wireSearch();
+    }
+  </script>
+
+<button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <i class="fa fa-moon-o" aria-hidden="true"></i>
+</button>
+
+        </div>
+      </div>
+<nav class="site-nav" aria-label="Main">
+  <details class="nav-disclosure" open>
+    <summary class="nav-toggle">Menu</summary>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles" aria-current="true">Articles</a><a class="nav-feed" href="/article.rss" aria-label="Articles RSS feed">RSS</a></li>
+      <li><a href="/blog">Blog</a><a class="nav-feed" href="/blog.rss" aria-label="Blog RSS feed">RSS</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/videos">Talks</a></li>
+      <li><a href="/wildagile">WildAgile</a></li>
+      <li><a href="/paad/">Learn PAAD</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </details>
+</nav>
+<script>
+  // The list starts open so the links are visible even where CSS cannot force
+  // a closed <details> open: Firefox gives a closed one's children no frames at
+  // all, and ::details-content only arrived in Firefox 141 -- 140 is the
+  // current ESR, so Debian stable and Tor Browser land on the wrong side of it.
+  // This collapses it back to the disclosure on narrow screens. Inline, and
+  // immediately after the element, so it runs before first paint; a deferred
+  // file would flash the whole menu open on mobile. No JS means an expanded
+  // nav at every width -- readable, not broken.
+  (function() {
+    const nav  = document.querySelector('.nav-disclosure');
+    const wide = matchMedia('(min-width: 60em)');
+    const sync = e => { nav.open = e.matches; };
+    sync(wide);
+    wide.addEventListener('change', sync);
+  })();
+</script>
+
+    </div>
+  </header>
+
+  <div class="wrap">    <div class="opener">
+      <div class="dateblock is-filled">
+        <span class="dateblock-year" aria-hidden="true">2026</span>
+        <span class="dateblock-day" aria-hidden="true">12.20</span>
+        <time class="visually-hidden" datetime="2026-12-20">20 December 2026</time>
+        <span class="dateblock-meta">Articles<br><span id="time"></span>
+        </span>
+      </div>
+      <div class="opener-title">
+        <h1>Four AI Futures Every CTO Should Consider</h1>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="marginalia is-filled">
+
+
+<nav class="tag-list" aria-labelledby="tag-list-label">
+    <p class="tag-list-label" id="tag-list-label">Tags</p>
+    <ul class="inline">
+
+        <li><a href="/tags/ai">AI</a></li>
+
+        <li><a href="/tags/business">Business</a></li>
+
+    </ul>
+</nav>
+
+
+      </div>
+      <main class="prose" id="content">
+        <div class="prevNext">
+        <a href="/articles/major-tramp-freighter-blues-update" class="prevPost">&laquo; Major Tramp Freighter Blues Update!</a>
+    </div>
+
+<hr>
+
+<aside class="global-message">
+  <p>Read <a href="/paad/">the new tutorial on writing <em>production-quality</em> software with AI</a>.</p>
+</aside>
+
+
+<article id="article">
+<div>
+<nav class="table-of-contents" aria-label="Table of contents">
+<ul>
+<li><a href="#four-ai-futures-every-cto-should-consider">Four AI Futures Every CTO Should Consider</a>
+<ul>
+<li><a href="#what-do-you-mean-by-enough">What do you mean by “enough”?</a></li>
+<li><a href="#four-futures">Four futures</a></li>
+<li><a href="#how-do-we-get-there">How do we get there?</a>
+<ul>
+<li><a href="#gold-rush">Gold Rush</a></li>
+<li><a href="#highest-bidder">Highest Bidder</a></li>
+<li><a href="#licensed-to-code">Licensed to Code</a></li>
+<li><a href="#lights-out">Lights Out</a></li>
+<li><a href="#but-everyone-else-has-the-same-problem">But everyone else has the same problem!</a></li>
+</ul>
+</li>
+<li><a href="#how-likely-is-any-of-this">How likely is any of this?</a></li>
+<li><a href="#try-it">Try it</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+
+<hr>
+
+<h2><a name="four-ai-futures-every-cto-should-consider"></a>Four AI Futures Every CTO Should Consider</h2>
+
+<p>Suppose I could guarantee you that in 2035 you’ll have all the AI you need, you can afford it, and there are few legal restrictions on what you can do with it. How would that change your AI strategy?</p>
+
+<p>There’s a small problem with my guarantee. Your company has to survive until 2035.</p>
+
+<p>I have a <a href="https://docs.google.com/spreadsheets/d/1qeQME4uk62WG50yNL13tiNcwB4VrqqwAYni3IHZ7Nxg/edit?usp=sharing" target="_blank">spreadsheet<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> (doesn’t everybody?) in which I ran 2,000 simulations of what might happen to an EU company buying most of its frontier AI from US suppliers. In one of those simulations, the company had plenty of AI in 2027 and 2028, couldn’t get enough of it in 2029 and 2030, and had plenty of it every year thereafter.</p>
+
+<p>So if you’d asked me about the availability of AI in 2031 and again in 2035, I’d
+have given you two perfectly accurate answers and neither of us would have seen the
+problem.</p>
+
+<h3><a name="what-do-you-mean-by-enough"></a>What do you mean by “enough”?</h3>
+
+<p>Let’s say you have a rather successful software product and, as a result, you have a rather successful support department. By “successful” I mean that people keep sending it email.</p>
+
+<p>You get 1,000 support requests a day. With AI helping draft the responses, your staff can handle 1,100. You’ve tested a second AI provider and the quality of the responses is every bit as good as what you’re getting today. You’ve even switched providers for a day to make sure everything works.</p>
+
+<p>Unfortunately, with the second provider you can only handle 900 requests a day.</p>
+
+<p>How long did it take you to switch providers?</p>
+
+<p>That’s probably one of the first questions I’d have asked. Meanwhile, the 100
+customers a day who didn’t get answers would like to know when you’ll get around
+to answering their email.</p>
+
+<p>After 20 working days you’re 2,000 requests behind. You switch back to your original provider and, assuming your customers are considerate enough to refrain from sending you a second email asking what happened to the first, it takes you another 20 working days to catch up.</p>
+
+<p>Now imagine explaining to your CFO why you’d like to retain some of the staff whose salaries you counted as savings when you presented the business case for AI.</p>
+
+<p>Your CFO might quite reasonably ask how much it would cost to pay overtime for a month. If that’s cheaper, do it. How much overtime do you suppose you can get out of your staff for two years?</p>
+
+<h3><a name="four-futures"></a>Four futures</h3>
+
+<p>I can’t tell you what AI will look like in a few years. I can tell you which questions I’d want answered before betting the company on it. I settled on two.</p>
+
+<ol>
+<li>Can I get enough AI, of sufficient quality, at a price I can afford?</li>
+<li>Am I allowed to use it for the things I want to do?</li>
+</ol>
+
+<p>That gives me four possibilities.</p>
+
+<table>
+<col />
+<col />
+<col />
+<thead>
+<tr>
+	<th> </th>
+	<th>Light restrictions</th>
+	<th>Heavy restrictions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+	<th>Enough AI</th>
+	<td><strong>Gold Rush</strong></td>
+	<td><strong>Licensed to Code</strong></td>
+</tr>
+<tr>
+	<th>Scarce AI</th>
+	<td><strong>Highest Bidder</strong></td>
+	<td><strong>Lights Out</strong></td>
+</tr>
+</tbody>
+</table>
+
+<p>Those names are shorthand. For the spreadsheet, I defined a reference basket of ten business activities. If, between my suppliers and whatever I can run myself, I can cover less than 80% of the workload at the required quality within twice the December 2026 cost per successful task, adjusted for inflation, AI is scarce. If at least three activities are prohibited, require prior external authorization or require independent proof of safety before launch, I call the restrictions heavy.</p>
+
+<p>I made those cutoffs up. You’ll want to make up your own. For that matter, I haven’t populated the basket with measurements from your company and I suspect some of you would be rather alarmed if I had.</p>
+
+<p>I <a href="/articles/how-to-build-an-ai-strategy-when-you-cant-predict-ai">introduced these four futures earlier this month</a>. Back then, <em>Lights Out</em> meant working without AI. I’ve since decided that’s the wrong threshold. You don’t need to lose AI to be in trouble. You only need to lose enough of it.</p>
+
+<p>Remember the support department? At 900 requests a day, assuming the price is right, my spreadsheet would cheerfully tell you that AI was abundant. Try telling that to the 2,000 people waiting for an answer.</p>
+
+<p>It gets worse. I can lose the ability to do one thing, have plenty of capacity for the other nine and go out of business. I’d keep a separate list of the things which can put me out of business.</p>
+
+<h3><a name="how-do-we-get-there"></a>How do we get there?</h3>
+
+<h4><a name="gold-rush"></a>Gold Rush</h4>
+
+<p>This is where most of us are today, so getting there isn’t the problem. In <em>Gold Rush</em>, I want developers who can take advantage of everything AI offers them. Unfortunately, the people trying to break into my systems can do the same thing.</p>
+
+<h4><a name="highest-bidder"></a>Highest Bidder</h4>
+
+<p>Your supplier gives you six months' notice that they’re retiring the model you’re using. You’ve tested its replacement, it’s cheaper, and you’re delighted with the results. You’ve also checked that you have sufficient quota to deploy it.</p>
+
+<p>Have you tried deploying it?</p>
+
+<p><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput" target="_blank">Microsoft makes an interesting distinction<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> between quota and capacity for provisioned deployments. Your quota tells you how much you’re allowed to deploy. Whether they have that much of the particular model version you want, in the region you want, is another matter. You get the capacity when you deploy it.</p>
+
+<p>Now, how many of your supplier’s <em>other</em> customers got that email six months ago?</p>
+
+<p>Normally I’d expect the supplier to have planned for this. Suppose, however, that the new data center they’re counting on is still waiting for a connection to the electrical grid. The <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank">International Energy Agency<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> estimated in 2025 that around a fifth of planned data center projects could be delayed unless risks such as these were addressed.</p>
+
+<p>You can get 60% of what you need. A competitor of theirs can get you another 15%. You’ve tried running a smaller model yourself and by the time you’ve paid people to correct its mistakes, you’re well over twice your original cost per job. Someone who secured capacity last year is doing just fine.</p>
+
+<p>This is <em>Highest Bidder</em>. I’d like to know when we can start moving production traffic to the new model. Six months from now strikes me as a particularly poor answer.</p>
+
+<h4><a name="licensed-to-code"></a>Licensed to Code</h4>
+
+<p>Suppose you sell software to large employers. Three of the ten things your customers pay you to do are screen job applications, evaluate employee performance and recommend people for promotion.</p>
+
+<p>All three uses appear in Annex III of the <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf#page=131" target="_blank">EU AI Act<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>. Even assuming all three of your systems qualify as high-risk, you haven’t reached my definition of heavy regulation. Under <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf#page=54" target="_blank">Article 43(2)<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, you, the provider, generally do the conformity assessment yourself.</p>
+
+<p>Keep reading. You might not like it.</p>
+
+<p><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf#page=54" target="_blank">Article 43(6)<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> gives the European Commission the power to require an assessment involving an independent body for systems like these. In deciding whether to do so, the Commission has to consider how well internal assessments are working and whether there are enough qualified bodies to do the work.</p>
+
+<p>Now suppose several large employers discover they’ve been systematically rejecting qualified applicants with disabilities. The vendors all declared their systems compliant. An investigation finds that none of them tested for the problem. Suppose the Commission uses that power and requires independent assessment for all three uses before you can put your new systems on the market.</p>
+
+<p>You can buy all the AI you want. When can you ship?</p>
+
+<p>That’s <em>Licensed to Code</em>. If you sell accounting software and use AI to help write your unit tests, you may be wondering what any of this has to do with you. Quite possibly nothing. That’s why I want to know what’s on <em>your</em> list of ten.</p>
+
+<h4><a name="lights-out"></a>Lights Out</h4>
+
+<p>Let’s stick with our employment software company. You’d tested two suppliers and either could handle your entire workload. Imagine your cheaper supplier now tells you they won’t provide the evaluation data your assessor is asking for. The law requires them to give you documentation. It doesn’t require them to give you <em>that</em>. They’d be happy to discuss it if you were prepared to commit to their enterprise plan.</p>
+
+<p>You get a quote. You check to see if that’s the annual price.</p>
+
+<p>It’s monthly.</p>
+
+<p>Your other supplier can supply the documentation. Unfortunately, they’ve been getting quite a few calls from former customers of your first supplier. They can still handle your entire workload, provided you can wait eighteen months. In the meantime, even after moving everything you reasonably can in-house, you can cover only 70% of the work within budget.</p>
+
+<p>Welcome to <em>Lights Out</em>. The interesting bit is that last year you tested your ability to switch suppliers and the test passed.</p>
+
+<p>I’d add a question to that test. If the reason I have to leave my supplier is also the reason half their other customers have to leave, how much capacity has my backup supplier actually promised me?</p>
+
+<h4><a name="but-everyone-else-has-the-same-problem"></a>But everyone else has the same problem!</h4>
+
+<p>Do they?</p>
+
+<p>Your competitor may have negotiated guaranteed capacity three years ago. They may have invested in running open-weight models on their own hardware. They may operate in a jurisdiction unaffected by the export restrictions you’re facing. They may even have discovered that a much smaller, cheaper model is perfectly adequate for most of their work.</p>
+
+<p>You’re in <em>Lights Out</em>. They’re in <em>Licensed to Code</em>.</p>
+
+<p>But let’s grant the objection. Everyone’s in <em>Lights Out</em>.</p>
+
+<p>When the 1973 oil crisis hit, Shell’s competitors were facing the same crisis. Shell, however, <a href="https://www.shell.com/news-and-insights/scenarios/what-are-shell-scenarios/_jcr_content/root/main/section_509167378/promo/links/item0.stream/1652289755448/a0e75f042fee5322b72780ee36e5ba17c35a4fc6/shell-scenarios-40yearsbook080213.pdf#page=16" target="_blank">had already explored that possibility through scenario planning and was able to respond more quickly than its competitors<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>. Shell credits those scenarios with gains running into the billions of dollars. Everyone had the same problem. Not everyone had already thought about it.</p>
+
+<p>If you and I both lose access to AI tomorrow, but I’ve spent the last three years ensuring my developers can still build software without it, I’d be delighted to discover that you haven’t.</p>
+
+<h3><a name="how-likely-is-any-of-this"></a>How likely is any of this?</h3>
+
+<p>Do I think we’ll hit a “lights out” scenario? No.</p>
+
+<p>Am I confident in that answer? No.</p>
+
+<p>My own spreadsheet puts it at about 15% by 2035. I wouldn’t bet the company against those odds.</p>
+
+<p>Having established that, allow me to give you some more numbers.</p>
+
+<p>In the December 2026 run of my Monte Carlo simulation, 1,016 of the 2,000 simulations wound up in Gold Rush in 2035. Of those 1,016, how many do you suppose had been in Gold Rush the whole time?</p>
+
+<p>323.</p>
+
+<p>In fact, <strong>631 of the 1,016 had already experienced a shortage</strong>. And 361 of the 1,016 had been short for at least two years running. The other 62 never ran short of AI, but spent at least a year in <em>Licensed to Code</em>.</p>
+
+<p>You won’t find that in the summary of my spreadsheet. If you could tell me today that I’d correctly picked the most likely outcome for 2035, I’d <em>still</em> have a problem deciding how many people to hire next year.</p>
+
+<p>There’s a fair amount of guesswork going on here. For example, what’s the
+probability of a funding crisis for the companies supplying us with AI? OpenAI
+has <a href="https://www.tomshardware.com/tech-industry/sam-altman-distances-openai-from-data-center-bailout-talk" target="_blank">made noises about a government
+bailout<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>
+and then walked them back. Assuming we have
+such a crisis, what’s the probability that I can’t get enough AI as a result? I
+can also imagine a lot of very expensive hardware sitting idle and somebody
+being terribly keen to rent it to me.</p>
+
+<p>Those are two different questions. I’ve put estimates for both in the spreadsheet. If you think my estimates are rubbish, make a copy and change them. Running the simulation another couple of million times will give you a much more accurate idea of what I guessed.</p>
+
+<p>It’s also worth looking at what I didn’t have in the spreadsheet. If complying with regulations makes AI scarce, my spreadsheet assumes it’ll stay scarce until the regulations are relaxed. Why? A supplier could figure out how to comply, charge me a bit more and have me back up and running in six months, without a single change to the law. I didn’t account for that in the model. The world is moving too fast and I’ve already made too many guesses.</p>
+
+<p>I’d be reluctant to spend a great deal of your money on the strength of those percentages. I would, however, be quite happy to spend a little of it finding out if you can answer your email.</p>
+
+<h3><a name="try-it"></a>Try it</h3>
+
+<p>Pick something you’re already using AI for, preferably something for which you’ve claimed a substantial saving. How much work comes in, how much gets done, what does it cost and how do you know it was done properly?</p>
+
+<p>That last bit’s tricky. If I measure how many of our AI-generated responses went out without anyone editing them, I can improve that figure considerably by telling people to stop editing them. I’d be more interested in how many customers had their problem resolved. I’d also want to see a sample of the answers we sent to customers we never heard from again.</p>
+
+<p>Now take a week’s worth of that work and see how much of it you can do with another supplier, using capacity you can actually get. Try it without AI. For anything you can’t safely experiment with in production, replay old work and time the people doing it. Include the time spent checking and correcting the results.</p>
+
+<p>If you can handle 900 requests a day, you’ve learned something useful. You need to find a way of dealing with 100 requests a day. You may already have the staff to do that if you defer some other work. What work? For how long? Who gets to make that decision?</p>
+
+<p>For software development, I’d be tempted to take a bug we fixed six months ago, check out the code just prior to the fix and give it to a developer who’s unfamiliar with that bit of the code. With the AI tools switched off, can they reproduce the bug, track it down, write a test for it and fix it?</p>
+
+<p>If they can’t get the thing to compile, congratulations. You’ve just discovered something you can fix today.</p>
+
+<p>Or try running two sprints a year without AI. Can your devs function? I’ve already talked to companies for which the answer is “no.”</p>
+
+<p>There’s a difference between the things I can afford to keep an eye on and the things I have to do something about now. If the cost of resolving a support request has been creeping up for six months, I have time to shop around. If my supplier rings me tomorrow to tell me they can no longer sell me the service, I’d prefer to have done the shopping.</p>
+
+<p>I’d want the results of those exercises before signing a multi-year contract for reserved capacity. I’d also want them before deciding I could safely dispense with hiring junior developers. It takes me considerably longer to grow a senior developer than it does to change an API key.</p>
+
+<p>And if you run the exercise and discover that the second supplier can handle all 1,000 requests a day, at an acceptable cost, and the customers are happy?</p>
+
+<p>Wonderful. How much were you about to spend insuring yourself against a problem you don’t have?</p>
+
+<p>That’s what I’d like to get out of scenario planning. I have no idea what AI will look like in 2035. By Friday I’d like to know how many of Monday’s customers are still waiting for an answer.</p>
+
+</article>
+
+
+
+          <p><strong>Please leave a comment below!</strong></p>
+
+
+
+<script type="text/javascript">
+    // estimated reading time
+    // via https://dev.to/michaelburrows/calculate-the-estimated-reading-time-of-an-article-using-javascript-2k9l
+
+    function readingTime() {
+        const article = document.getElementById("article");
+        const count   = s => s.trim() === "" ? 0 : s.trim().split(/\s+/).length;
+
+        // The average eighth grader in the US reads about 250 words a minute, but your average
+        // university student reads at almost twice that speed. However, my technical articles
+        // are more in-depth and can take some time to think about, so be fair to the reader
+        // and assume they'll take a bit longer for that.
+        const wpm   = "articles" === "articles" ? 250 : 350;
+        // innerText includes clipped screen-reader cues such as "(opens in
+        // new tab)", which nobody reads on screen, so take them back out.
+        let words = count(article.innerText);
+        article.querySelectorAll(".visually-hidden").forEach(el => words -= count(el.textContent));
+        const time  = Math.ceil(words / wpm);
+        // The whole phrase is written here so no-JS readers never see a
+        // bare " min read" with no number.
+        document.getElementById("time").innerText = `${time} min read`;
+    }
+    readingTime();
+</script>
+
+
+
+<!-- map images pop up when you click them -->
+<dialog id="overlay" class="overlay"></dialog>
+<script>
+    // A modal <dialog> gives Escape, a focus trap, an inert page and focus
+    // return to the image link for free. The link itself points at the image,
+    // so without JS it still opens the full-size file.
+    //
+    // The <img> is built here rather than sitting empty in the markup: src is
+    // required to be a non-empty URL, so a placeholder image with an empty src
+    // is invalid on every article and blog page. (It costs no request -- the
+    // image loading algorithm aborts on an empty src rather than resolving it
+    // against the document URL, whatever older browsers used to do.)
+    function showOverlay(img) {
+        const overlay = document.getElementById('overlay');
+        const overlayImage = document.createElement('img');
+        overlayImage.src = img.src;
+        overlayImage.alt = img.alt;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'overlay-close';
+        close.textContent = 'Close';
+        overlay.setAttribute('aria-label', img.alt);
+        overlay.replaceChildren(close, overlayImage);
+        overlay.showModal();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.image-container a.enlarge').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showOverlay(this.querySelector('img'));
+            });
+        });
+
+        // The dialog fills the screen, so any click on it closes it.
+        const overlay = document.getElementById('overlay');
+        overlay.addEventListener('click', () => overlay.close());
+    });
+</script>
+
+
+
+<hr>
+        <div class="prevNext">
+        <a href="/articles/major-tramp-freighter-blues-update" class="prevPost">&laquo; Major Tramp Freighter Blues Update!</a>
+    </div>
+
+<hr>
+
+          <p>If you'd like top-notch consulting or training, <a
+          href="mailto:curtis.poe@gmail.com">email me</a> and let's discuss
+          how I can help you. Read <a href="/about">more about me</a>
+          to learn more about my background.</p>
+
+        <div id="disqus_thread"></div>
+      
+        <script>
+        var disqus_config = function () {
+            this.page.url        = "https://curtispoe.org/articles/four-ai-futures-every-cto-should-consider.html";
+            this.page.identifier = "articles/four-ai-futures-every-cto-should-consider";
+            this.page.title      = "Four AI Futures Every CTO Should Consider";
+        };
+        (function() { // DON'T EDIT BELOW THIS LINE
+        var d = document, s = d.createElement('script');
+        s.src = 'https://https-ovid-github-io.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+        })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+      
+      </main><!-- /.prose -->
+    </div><!-- /.page-body -->
+  </div><!-- /.wrap -->
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="shelf">
+        <a href="https://www.amazon.com/Perl-Hacks-Programming-Debugging-Surviving/dp/0596526741/" target="_blank"><img src="/static/images/perl-hacks.jpg" alt="The cover of the “Perl Hacks” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <a href="https://www.amazon.com/Beginning-Perl-Curtis-Poe/dp/1118013840/" target="_blank"><img src="/static/images/beginning-perl.jpg" alt="The cover of the “Beginning Perl” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <p class="shelf-note">
+          <b>About the author</b>
+          Curtis “Ovid” Poe wrote <em>Beginning Perl</em> and co-wrote <em>Perl Hacks</em>.
+          Available for consulting and training — <a href="/about">read more about me</a>.
+        </p>
+      </div>
+
+
+
+<nav class="tag-cloud" aria-labelledby="tag-cloud-heading">
+<h2 class="tag-cloud-heading" id="tag-cloud-heading"><a name="all-tags"></a>All tags</h2>
+<ul class="cloud tags-scrollable">
+
+    <li><a href="/tags/programming" data-weight="9">Software</a></li>
+
+    <li><a href="/tags/ai" data-weight="8">AI</a></li>
+
+    <li><a href="/tags/business" data-weight="7">Business</a></li>
+
+    <li><a href="/tags/oop" data-weight="4">OOP</a></li>
+
+    <li><a href="/tags/perl" data-weight="4">Perl</a></li>
+
+    <li><a href="/tags/corinna" data-weight="3">Corinna</a></li>
+
+    <li><a href="/tags/writing" data-weight="3">Writing</a></li>
+
+    <li><a href="/tags/databases" data-weight="2">Databases</a></li>
+
+    <li><a href="/tags/math" data-weight="2">Math</a></li>
+
+    <li><a href="/tags/personal" data-weight="2">Personal</a></li>
+
+    <li><a href="/tags/politics" data-weight="2">Politics</a></li>
+
+    <li><a href="/tags/science" data-weight="2">Science</a></li>
+
+    <li><a href="/tags/space" data-weight="2">Space</a></li>
+
+    <li><a href="/tags/expat" data-weight="1">Moving Abroad</a></li>
+
+    <li><a href="/tags/family" data-weight="1">Family</a></li>
+
+    <li><a href="/tags/trench" data-weight="1">Trenches</a></li>
+
+</ul>
+</nav>
+
+
+      <div class="colophon">
+        <span>© 2018–2026 Curtis “Ovid” Poe</span>
+        <span class="colophon-links">
+          <a href="https://www.linkedin.com/in/curtispoe/">LinkedIn</a>
+          <a href="https://github.com/Ovid/">GitHub</a>
+          <a href="https://fosstodon.org/@ovid" rel="me">Mastodon</a>
+          <a href="https://bsky.app/profile/ovid.bsky.social">Bluesky</a>
+          <a href="/article.rss">Articles RSS</a>
+          <a href="/blog.rss">Blog RSS</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="arrow" aria-label="Back to top">↑</a>
+
+    
+    <script src="/static/js/prism.js?v=b89207e5"></script>
+    
+    <script src="/static/js/collapsible.js?v=b89207e5"></script>
+	
+</body>
+</html>
+
+
