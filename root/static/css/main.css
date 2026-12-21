@@ -225,9 +225,13 @@ button:focus-visible {
     font-size: 1rem;
     line-height: 1;
     color: var(--muted);
-    width: auto;
-    height: auto;
-    padding: .25rem;
+    /* 44px square: the glyph alone was a ~20px tap target (WCAG 2.5.8). */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
     margin: 0;
 }
 #theme-toggle:hover { color: var(--accent); }
@@ -248,7 +252,7 @@ button:focus-visible {
 .nav-toggle {
     font-family: "Archivo", sans-serif;
     font-weight: 500;
-    font-size: .7rem;
+    font-size: .75rem;
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--ink);
@@ -290,12 +294,12 @@ button:focus-visible {
 .nav-links a {
     font-family: "Archivo", sans-serif;
     font-weight: 500;
-    font-size: .7rem;
-    letter-spacing: .16em;
+    font-size: .75rem;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--muted);
     text-decoration: none;
-    padding: .95rem 1.35rem;
+    padding: .95rem 1.2rem;
     display: block;
     white-space: nowrap;
     transition: color .15s, background .15s;
@@ -318,8 +322,8 @@ button:focus-visible {
    than as more of that link's label. */
 .nav-links .nav-feed {
     padding: .15rem .25rem .1rem;
-    margin: 0 .45rem 0 -1.25rem;
-    font-size: .55rem;
+    margin: 0 .45rem 0 -1rem;
+    font-size: .62rem;
     font-weight: 600;
     line-height: 1;
     letter-spacing: .08em;
@@ -382,7 +386,7 @@ button:focus-visible {
 .dateblock.is-filled { border-right: 1px solid var(--rule); }
 .dateblock-year {
     display: block;
-    font-size: .7rem;
+    font-size: .75rem;
     letter-spacing: .18em;
     color: var(--muted);
 }
@@ -396,7 +400,7 @@ button:focus-visible {
 .dateblock-meta {
     display: block;
     margin-top: 1rem;
-    font-size: .7rem;
+    font-size: .75rem;
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -420,6 +424,18 @@ button:focus-visible {
    a serif, the distinction moves to italic. */
 .opener--blog h1 { font-style: italic; }
 
+/* One plain sentence under the title saying what the page is for. Set by a
+   page's `lede` preamble variable; the homepage uses it. */
+.opener-lede {
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 30rem;
+    text-wrap: balance;
+    margin: 0;
+}
+
 /* ------------------------------------------------------------------ *
  * Body grid
  * ------------------------------------------------------------------ */
@@ -434,7 +450,7 @@ button:focus-visible {
 
 .marginalia {
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     line-height: 1.8;
     color: var(--muted);
     text-align: right;
@@ -593,7 +609,7 @@ figure.image img { width: 100%; display: block; }
 
 figcaption {
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     letter-spacing: .04em;
     line-height: 1.6;
     color: var(--muted);
@@ -658,7 +674,7 @@ blockquote p:last-child { margin-bottom: 0; }
 blockquote cite {
     display: block;
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     font-style: normal;
     letter-spacing: .04em;
     color: var(--muted);
@@ -667,7 +683,7 @@ blockquote cite {
 
 blockquote div.attribution {
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     font-style: normal;
     font-weight: 500;
     letter-spacing: .08em;
@@ -699,6 +715,8 @@ code, kbd, samp {
     border: 0;
     border-radius: 2px;
     padding: .12em .35em;
+    /* A long identifier pushed a 320px page 10px wide. */
+    overflow-wrap: anywhere;
 }
 
 pre {
@@ -775,7 +793,7 @@ dt {
     text-align: right;
     padding: .15em 0;
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -806,7 +824,7 @@ dd {
 .table-of-contents::before {
     content: "Contents";
     display: block;
-    font-size: .7rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -922,7 +940,7 @@ ul.inline > li { margin: 0; text-align: right; }
 /* The "Tags" label sits outside the list, as the <nav>'s visible name. */
 .tag-list-label {
     text-align: right;
-    font-size: .7rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -937,18 +955,20 @@ ul.inline a:hover { color: var(--accent); }
 
 /* An <h2> for the outline, styled as the plain bold label it replaced. */
 .tag-cloud-heading {
-    font: inherit;
-    font-weight: 700;
-    letter-spacing: inherit;
-    text-transform: none;
-    color: inherit;
-    margin: 0;
+    font-family: "Archivo", sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 3rem 0 0;
 }
 
 ul.cloud {
     list-style: none;
     padding: 0;
-    margin: 2.5rem 0 0;
+    margin: 1rem 0 0;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -1086,7 +1106,7 @@ tbody th { font-weight: inherit; }
 .shelf-note b {
     display: block;
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     font-weight: 600;
     letter-spacing: .16em;
     text-transform: uppercase;
@@ -1100,7 +1120,7 @@ tbody th { font-weight: inherit; }
     flex-wrap: wrap;
     gap: 1rem;
     font-family: "Archivo", sans-serif;
-    font-size: .7rem;
+    font-size: .75rem;
     letter-spacing: .08em;
     color: var(--muted);
     margin-top: 3rem;
@@ -1155,6 +1175,10 @@ a.arrow:hover {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
+    /* .is-filled draws the margin spine at (0,2,0), which outranked the plain
+       class selectors here and left a stray rule at the right edge on phones. */
+    .dateblock.is-filled,
+    .marginalia.is-filled { border-right: 0; }
     .dateblock,
     .marginalia {
         text-align: left;
