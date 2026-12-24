@@ -30,8 +30,16 @@ say "Installing npm dependencies ...";
 system( 'npm', '--prefix', $clone_dir, 'install', '--silent' ) == 0
   or die "npm install failed: $?";
 
+# "Enter the Matrix" shows the game's test coverage, but only when told that the
+# report belongs to this code. So measure it here, straight before the build. A
+# failing test stops the script while the published copy is still untouched.
+say "Running the tests with coverage ...";
+system( 'npm', '--prefix', $clone_dir, 'run', 'test:coverage', '--', '--run' ) == 0
+  or die "npm run test:coverage failed: $?";
+
 say "Building Vite project ...";
-local $ENV{VITE_BASE_PATH} = "/$dest_dir/";
+local $ENV{VITE_BASE_PATH}    = "/$dest_dir/";
+local $ENV{CODE_MAP_COVERAGE} = 1;
 system( 'npm', '--prefix', $clone_dir, 'run', 'build' ) == 0
   or die "npm run build failed: $?";
 
@@ -63,6 +71,20 @@ my $gtag  = <<"GTAG";
   gtag('config', '$ga_id');
 </script>
 GTAG
+
+# The game's own policy lets the page contact only its own site, which would
+# stop Analytics from reporting visits. The tag's inline script is not covered:
+# it runs only because it goes in above the policy.
+my $ga_policy = join ' ',
+  "script-src 'self' https://*.googletagmanager.com;",
+  "img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com;",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;";
+if ( $html =~ s{(http-equiv="Content-Security-Policy" content="default-src 'self';)}{$1 $ga_policy} ) {
+    say "  Allowed Google Analytics in the security policy";
+}
+else {
+    warn "Could not find the security policy in $index; check that analytics still works\n";
+}
 
 if ( $html =~ s{(<head[^>]*>)}{$1\n$gtag} ) {
     splat( $index, $html );
