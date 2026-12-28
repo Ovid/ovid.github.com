@@ -1,0 +1,763 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Immediate theme application to prevent flash of white
+    (function() {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}  // throws when site data is blocked
+      const theme = saved ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+    <!-- Google tag (gtag.js) — skipped on localhost so dev browsing doesn't skew stats -->
+  <script>
+    if (location.hostname === 'curtispoe.org' || location.hostname.endsWith('.curtispoe.org')) {
+      const gaTag = document.createElement('script');
+      gaTag.async = true;
+      gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-BVDP76N9NB';
+      document.head.appendChild(gaTag);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BVDP76N9NB');
+    }
+  </script>
+  
+  <!-- Facebook -->
+
+  <meta property="fb:app_id" content="329861788447703">
+  
+  <meta property="og:image" content="https://curtispoe.org/static/images/facebook/ovid-facebook.jpg">
+  <meta property="og:image:alt" content="A black and white image of the author, Curtis “Ovid” Poe.">
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:url" content="https://curtispoe.org/blog/the-us-attacked-cuba-now-what">
+  
+  <meta property="og:title" content="The US Attacked Cuba. Now What?">
+  <meta property="og:description" content="If there is one thing history teaches us, it&#39;s that regime change actually changes very little.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://curtispoe.org/blog/the-us-attacked-cuba-now-what">
+  
+
+  <!-- Basic Page Needs -->
+  <meta charset="utf-8">
+  <title>The US Attacked Cuba. Now What?</title>
+  <meta name="description" content="If there is one thing history teaches us, it&#39;s that regime change actually changes very little.">
+  <meta name="author" content="Curtis Poe">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my technical blog" href="https://curtispoe.org/article.rss">
+  <link rel="alternate" type="application/rss+xml" title="Subscribe to my personal blog" href="https://curtispoe.org/blog.rss">
+
+  <!-- Mobile Specific Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/normalize.css?v=2a5405dd">
+  <link rel="stylesheet" href="/static/css/skeleton.css?v=2a5405dd">
+  <link rel="stylesheet" href="/static/css/main.css?v=2a5405dd">
+  <link rel="stylesheet" href="/static/css/dialog.css?v=2a5405dd">
+  <link rel="stylesheet" href="/static/css/image.css?v=2a5405dd">
+  <link rel="stylesheet" href="/static/css/collapsible.css?v=2a5405dd">
+  <link rel="stylesheet" href="/static/css/dark-mode.css?v=2a5405dd">
+  <script src="/static/js/dark-mode.js?v=2a5405dd" defer></script>
+  <script src="/static/js/code-scroll.js?v=2a5405dd" defer></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/prism.css?v=2a5405dd"/>
+    
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  
+
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-row">
+        <a class="wordmark" href="/">Curtis “Ovid” Poe <i>— Politics, programming, and prose</i></a>
+        <div class="masthead-tools">
+  <span id="wasm_search"></span>
+  <!-- Note the usage of `type=module` here as this is an ES6 module -->
+  <script type="module">
+    // Use ES module import syntax to import functionality from the module
+    // that we have compiled.
+    //
+    // Note that the `default` import is an initialization function which
+    // will "boot" the module and make it ready to use. Currently browsers
+    // don't support natively imported WebAssembly as an ES module, but
+    // eventually the manual initialization won't be required!
+    // import { search, default as init } from './tinysearch_engine.js';
+    import { search, default as init } from '/static/js/search/tinysearch_engine.js';
+    window.search = search;
+
+    async function run() {
+      // First up we need to actually load the wasm file, so we use the
+      // default export to inform it where the wasm file is located on the
+      // server, and then we wait on the returned promise to wait for the
+      // wasm to be loaded.
+      //
+      // Note that instead of a string here you can also pass in an instance
+      // of `WebAssembly.Module` which allows you to compile your own module.
+      // Also note that the promise, when resolved, yields the wasm module's
+      // exports which is the same as importing the `*_bg` module in other
+      // modes
+      await init({ module_or_path: '/static/js/search/tinysearch_engine_bg.wasm' });
+    }
+
+    run();
+  </script>
+
+  <script>
+    // And afterwards we can use all the functionality defined in wasm.
+    //
+    // The result count goes to a role="status" region rather than making the
+    // <ul> live: rebuilding a live list announces noise, and zero results
+    // announced nothing at all (WCAG 4.1.3).
+    function clearSearch() {
+      document.getElementById("results").replaceChildren();
+      document.getElementById("search-status").textContent = "";
+    }
+
+    function doSearch() {
+      const value = document.getElementById("demo").value.trim();
+      const ul = document.getElementById("results");
+      const status = document.getElementById("search-status");
+      if (value === "") {
+        clearSearch();
+        return;
+      }
+
+      const results = search(value, 5);
+      ul.replaceChildren();
+
+      for (const [title, url] of results) {
+        const li = document.createElement("li");
+        const elemlink = document.createElement('a');
+        elemlink.innerHTML = title;
+        elemlink.setAttribute('href', url);
+        li.appendChild(elemlink);
+        ul.appendChild(li);
+      }
+      if (results.length === 0) {
+        const li = document.createElement("li");
+        li.className = "no-results";
+        li.textContent = "No results";
+        ul.appendChild(li);
+      }
+      status.textContent = results.length === 0 ? "No results"
+                         : results.length === 1 ? "1 result"
+                         : `${results.length} results`;
+    }
+
+    function wireSearch() {
+      const box = document.getElementById("search");
+      const input = document.getElementById("demo");
+      input.addEventListener("input", doSearch);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          clearSearch();
+        }
+      });
+      // Close the panel once focus leaves the search box and its results,
+      // so it cannot sit over whatever the user tabs to next (WCAG 2.4.11).
+      box.addEventListener("focusout", (e) => {
+        if (!box.contains(e.relatedTarget)) clearSearch();
+      });
+      // Safari does not focus a link on mousedown, so the input would blur
+      // with no relatedTarget and the list would vanish before the click
+      // lands. Keeping focus in the input lets the click navigate.
+      document.getElementById("results").addEventListener("mousedown", (e) => e.preventDefault());
+    }
+	// https://stackoverflow.com/questions/47879864/how-can-i-check-if-a-browser-supports-webassembly#:~:text=There%20are%20a%20few%20ways,js).
+	const wasm_supported = (() => {
+		try {
+			if (typeof WebAssembly === "object"
+				&& typeof WebAssembly.instantiate === "function") {
+				const module = new WebAssembly.Module(Uint8Array.of(0x0, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00));
+				if (module instanceof WebAssembly.Module)
+					return new WebAssembly.Instance(module) instanceof WebAssembly.Instance;
+			}
+		} catch (e) {
+		}
+		return false;
+	})();
+    if (!wasm_supported) {
+      // don't even show them the search box if they don't have web assembly
+      // document.getElementById("wasm_search").innerHTML = "Your browser does not support WebAssembly. Please use a modern browser.";
+    }
+    else {
+      document.getElementById("wasm_search").innerHTML = '<div id="search"><label class="visually-hidden" for="demo">Search this site</label><input type="search" id="demo" placeholder="Search" autocomplete="off"><ul id="results"></ul><p id="search-status" class="visually-hidden" role="status"></p></div>';
+      wireSearch();
+    }
+  </script>
+
+<button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+    <i class="fa fa-moon-o" aria-hidden="true"></i>
+</button>
+
+        </div>
+      </div>
+<nav class="site-nav" aria-label="Main">
+  <details class="nav-disclosure" open>
+    <summary class="nav-toggle">Menu</summary>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles">Articles</a><a class="nav-feed" href="/article.rss" aria-label="Articles RSS feed">RSS</a></li>
+      <li><a href="/blog" aria-current="true">Blog</a><a class="nav-feed" href="/blog.rss" aria-label="Blog RSS feed">RSS</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/videos">Talks</a></li>
+      <li><a href="/wildagile">WildAgile</a></li>
+      <li><a href="/paad/">Learn PAAD</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </details>
+</nav>
+<script>
+  // The list starts open so the links are visible even where CSS cannot force
+  // a closed <details> open: Firefox gives a closed one's children no frames at
+  // all, and ::details-content only arrived in Firefox 141 -- 140 is the
+  // current ESR, so Debian stable and Tor Browser land on the wrong side of it.
+  // This collapses it back to the disclosure on narrow screens. Inline, and
+  // immediately after the element, so it runs before first paint; a deferred
+  // file would flash the whole menu open on mobile. No JS means an expanded
+  // nav at every width -- readable, not broken.
+  (function() {
+    const nav  = document.querySelector('.nav-disclosure');
+    const wide = matchMedia('(min-width: 60em)');
+    const sync = e => { nav.open = e.matches; };
+    sync(wide);
+    wide.addEventListener('change', sync);
+  })();
+</script>
+
+    </div>
+  </header>
+
+  <div class="wrap">    <div class="opener opener--blog">
+      <div class="dateblock is-filled">
+        <span class="dateblock-year" aria-hidden="true">2026</span>
+        <span class="dateblock-day" aria-hidden="true">12.28</span>
+        <time class="visually-hidden" datetime="2026-12-28">28 December 2026</time>
+        <span class="dateblock-meta">Blog<br><span id="time"></span>
+        </span>
+      </div>
+      <div class="opener-title">
+        <h1>The US Attacked Cuba. Now What?</h1>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="marginalia is-filled">
+
+
+
+      </div>
+      <main class="prose" id="content">
+        <div class="prevNext">
+        <a href="/blog/america-is-not-a-christian-nation" class="prevPost">&laquo; America is not a Christian Nation</a>
+    </div>
+
+<hr>
+
+<aside class="global-message">
+  <p>Read <a href="/paad/">the new tutorial on writing <em>production-quality</em> software with AI</a>.</p>
+</aside>
+
+
+<article id="article">
+<h2><a name="congratulations-youve-overthrown-someone-elses-government-now-what"></a>Congratulations! You’ve Overthrown Someone Else’s Government. Now What?</h2>
+
+<p>This morning, December 28, 2026, <a href="https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/" target="_blank">the United States bombed Cuba<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>.</p>
+
+<p>According to President Donald Trump, the attack was intended to eliminate Cuba’s offensive drone and missile capabilities. The Cuban government denies having offensive weapons intended to strike the United States. As of this writing, <a href="https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1" target="_blank">the Associated Press reports<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> that it’s unclear whether Cuba even has the weapons program in question.</p>
+
+<p>Given the Trump administration’s previous threats to bring down the Cuban government, there’s considerable speculation about whether or not this is the beginning of an attempt at regime change.</p>
+
+<p>I have no idea if it is. However, if you’re curious about what the US government would like to replace the Cuban government with, you can read about it in <a href="https://www.law.cornell.edu/uscode/text/22/6066" target="_blank">Title 22, Section 6066 of the United States Code<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>.</p>
+
+<p>That section of US law defines what constitutes a democratically elected government in Cuba.</p>
+
+<p>I’ll give you a moment to reread that sentence.</p>
+
+<p>Amongst other things, Cuba must hold free and fair elections supervised by internationally recognized observers. Opposition parties must have sufficient time to organize and campaign, candidates must have full access to the media, and the government must respect the civil liberties and human rights of its citizens.</p>
+
+<p>So far, so good.</p>
+
+<p>Further, the government must be moving towards a market-oriented economy and have made demonstrable progress in returning confiscated property to US citizens and qualifying companies, or providing full compensation for said property.</p>
+
+<p>Imagine that Cubans hold free and fair elections, throw the communists out of office, release all political prisoners, establish an independent judiciary, guarantee freedom of speech, and elect a socialist government which has explicitly campaigned against transitioning to a market-oriented economy.</p>
+
+<p>Is Cuba now a democracy?</p>
+
+<p>Of course it is.</p>
+
+<p>Unfortunately, for the purposes of US legislation governing the termination of the embargo against Cuba, the Cubans have failed to elect a democratically elected government.</p>
+
+<p>You can read the previous sentence several times and have trouble understanding it. I had trouble writing it. It does my head in, but that’s US politics for you.</p>
+
+<p>Apparently, the Cuban people are free to choose their own government, provided they choose the right economic system.
+I think this illustrates an interesting problem with the US attempting to bring democracy to other countries.</p>
+
+<p>What happens if they vote for something we don’t like?</p>
+
+<h3><a name="weve-done-this-before"></a>We’ve done this before</h3>
+
+<p>In April of 1898, shortly before the outbreak of the Spanish-American War, the US Congress passed a joint resolution demanding that Spain relinquish control of Cuba. An amendment introduced by Senator Henry Teller of Colorado disclaimed any intention on the part of the United States to exercise permanent control over the island.</p>
+
+<p>Spain lost the war, relinquished control of Cuba, and the United States occupied it.</p>
+
+<p>In 1901, Congress passed what’s known as the <a href="https://www.archives.gov/milestone-documents/platt-amendment" target="_blank">Platt Amendment<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, laying out the conditions under which the United States would be willing to leave Cuba.</p>
+
+<p>Amongst other things, the Cubans had to agree to allow the United States to intervene in Cuban affairs for, and I love this bit, “the preservation of Cuban independence.”</p>
+
+<p>The United States subsequently intervened in Cuban affairs in 1906, 1912, 1917, and 1920 under the terms of that amendment. It was finally repealed in 1934, though the US retained its lease on Guantánamo Bay.</p>
+
+<p>Presumably, if the US government were to overthrow the Cuban government today, we’d do things differently.</p>
+
+<p>How?</p>
+
+<h3><a name="but-what-about-germany-and-japan"></a>But what about Germany and Japan?</h3>
+
+<p>Whenever the subject of forcibly removing foreign governments comes up, Germany and Japan are frequently cited as examples of just how successful this can be.</p>
+
+<p>It’s difficult to argue with that. Two of the world’s most brutal dictatorships were defeated in war and replaced with prosperous democracies which, over eighty years later, remain amongst the United States' closest allies.</p>
+
+<p>However, if you’re going to cite Germany as an example of how to successfully replace a foreign government, you might be interested in finding out who we replaced it with.</p>
+
+<p>In 2012, the German Federal Ministry of Justice commissioned an independent investigation into its own history. The resulting study, <a href="https://www.bmjv.de/SharedDocs/Publikationen/DE/Broschueren_Sprachvarianten/Akte_Rosenburg_EN_Geschichtsband_1.pdf?__blob=publicationFile&amp;v=6" target="_blank"><em>The Rosenburg Files</em><span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, makes for fascinating reading.</p>
+
+<p>In 1957, twelve years after the defeat of Nazi Germany, of the 55 senior officials examined in the West German Federal Ministry of Justice, 42 had been members of the Nazi Party. Eighteen had been members of the SA, better known as the Brownshirts.</p>
+
+<p>That’s 76% former Nazi Party membership.</p>
+
+<p>In the Ministry of <em>Justice</em>.</p>
+
+<p>The victorious Allies had initially embarked on an ambitious program of denazification. However, amongst the many problems they faced was the fact that if you wanted someone with twenty years' experience administering German law, there was an excellent chance that they’d spent twelve of those years administering Nazi law.</p>
+
+<p>The subsequent willingness of the West German government to employ former Nazis went considerably beyond what could be justified by administrative necessity. One of the more disturbing aspects of the Rosenburg investigation was the extent to which former Nazis were involved in determining how West Germany dealt with the crimes of former Nazis.</p>
+
+<p>Still, West Germany became a successful democracy.</p>
+
+<p>So let’s try doing things differently.</p>
+
+<h3><a name="iraq"></a>Iraq</h3>
+
+<p>On May 16, 2003, Paul Bremer, the recently appointed head of the Coalition Provisional Authority in Iraq, issued his <a href="https://assets.publishing.service.gov.uk/media/5a816e5340f0b62305b8eea8/The_Report_of_the_Iraq_Inquiry_-_Volume_X.pdf" target="_blank">first formal order<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, <em>De-Ba’athification of Iraqi Society</em>.</p>
+
+<p>Senior members of Saddam Hussein’s Ba’ath Party were to be removed from their positions and barred from future employment in the public sector. Further, people occupying the top three layers of management in government institutions, including universities and hospitals, were to be investigated and removed if found to be full members of the party.<button type="button" class="open-dialog js-only" id="open-dialog-1" aria-haspopup="dialog" aria-controls="dialog-1"><i class="fa fa-clipboard fa_custom" aria-hidden="true"></i><span class="visually-hidden">Footnote 1</span></button><noscript><a href="#footnote-1" id="footnote-1-return" aria-label="Footnote 1"><sup>[1]</sup></a></noscript></p>
+
+<p>Now, imagine that you’re an Iraqi schoolteacher. You have absolutely no interest in politics, but you’d like to advance in your profession and you’ve discovered that joining the Ba’ath Party would greatly facilitate that process.</p>
+
+<p>What would you have done?</p>
+
+<p>According to the <a href="https://assets.publishing.service.gov.uk/media/5a816e5340f0b62305b8eea8/The_Report_of_the_Iraq_Inquiry_-_Volume_X.pdf#page=35" target="_blank">British government’s inquiry into the Iraq War<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, by May of 2004, approximately 12,000 employees in primary and secondary education had been removed under the de-Ba’athification rules. Around 9,000 were entitled to appeal and 4,600 had already appealed successfully.</p>
+
+<p>You might think the obvious solution would be to give those teachers their jobs back.</p>
+
+<p>Unfortunately, there were also approximately 6,000 teachers who’d been removed from their jobs by Saddam Hussein for political reasons and who were now entitled to return to work.</p>
+
+<p>Which teacher gets the job?</p>
+
+<p>I find this example particularly interesting because we tend to discuss the occupation of Iraq in terms of weapons of mass destruction, the dissolution of the Iraqi military, the subsequent insurgency, and whether or not we should have invaded in the first place.</p>
+
+<p>Somewhere in Iraq, someone had to decide which of two schoolteachers was going to be unemployed.</p>
+
+<p>Multiply that problem by every school, hospital, university, police department, and government ministry in the country.</p>
+
+<h3><a name="how-often-does-regime-change-work"></a>How often does regime change work?</h3>
+
+<p>In 2013, political scientists Alexander Downes and Jonathan Monten published a paper entitled <em>Forced to Be Free? Why Foreign-Imposed Regime Change Rarely Leads to Democratization</em>.</p>
+
+<p>Their <a href="https://www.belfercenter.org/publication/why-foreign-imposed-regime-change-rarely-path-democracy" target="_blank">summary of the research<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> is well worth reading.</p>
+
+<p>They found that, on average, countries which had their governments forcibly replaced by foreign powers experienced little improvement in democracy. Simply removing the leader of a country and leaving the existing political institutions in place was particularly unlikely to produce a democracy.</p>
+
+<p>Actively establishing democratic institutions improved the odds, provided that the country already had social and economic conditions favorable to democracy.</p>
+
+<p>Further, some of the apparent successes of foreign-imposed regime change involved countries such as France, Belgium, and the Netherlands following WWII. Restoring a functioning democracy which had been interrupted by a German invasion tells us very little about our ability to establish one in a country which hasn’t had one in living memory.</p>
+
+<p>However, there’s an obvious objection to all of this.</p>
+
+<p>What if we don’t give a damn about democracy?</p>
+
+<p>Let’s say that the government of a foreign country is actively hostile to the United States. We’d like to replace it with a government which is friendly to the United States. If the new government happens to be a democracy, that’s a nice bonus.</p>
+
+<p>How well does <em>that</em> work?</p>
+
+<p>In his subsequent book, <a href="https://academic.oup.com/cornell-scholarship-online/book/42282" target="_blank"><em>Catastrophic Success: Why Foreign-Imposed Regime Change Goes Wrong</em><span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, Downes examined cases of foreign-imposed regime change spanning two centuries.</p>
+
+<p>He found that forcibly replacing a foreign government increased the likelihood of civil war and the violent removal of its subsequent leader. Further, he found no evidence that it reduced the likelihood of future conflict between the country doing the overthrowing and the country whose government was overthrown.</p>
+
+<p>One of his explanations for this is so obvious in retrospect that I’m embarrassed to admit how little thought I’d given it.</p>
+
+<h3><a name="whom-do-you-work-for"></a>Whom do you work for?</h3>
+
+<p>Let’s say you’re an honest Cuban politician (work with me here) and, with considerable assistance from the United States, you’ve just become president of Cuba.</p>
+
+<p>You’ve spent years campaigning for democracy, several of them in prison, and you’re enormously grateful to the United States for helping to overthrow the previous government.</p>
+
+<p>One of your first priorities is restoring reliable electricity to the island.</p>
+
+<p>Meanwhile, the US government would like to talk to you about the Cuban Electric Company.</p>
+
+<p>On August 6, 1960, the Cuban government nationalized the company. The US Foreign Claims Settlement Commission subsequently determined that the company had suffered a loss of <a href="https://www.justice.gov/sites/default/files/fcsc/docs/final-report-cuba-1972.pdf#page=67" target="_blank">$267,568,413.62<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, plus interest at 6% per annum from the date of nationalization until the claim is settled.</p>
+
+<p>That was sixty-six years ago.</p>
+
+<p>And that’s one company.</p>
+
+<p>Now, I’m perfectly happy to stipulate that the company was entitled to compensation, that the amount determined by the commission was reasonable, and that your government has a moral obligation to compensate people whose property was confiscated by the previous government.</p>
+
+<p>I also suspect that if you were to explain to the Cuban people that some of the money which might otherwise have been spent restoring their electricity would be spent compensating the former owners of the electric company, your political opponents would be delighted to help you explain this to the electorate.</p>
+
+<p>Particularly if they can point out that the government which helped put you in power is also the government demanding that you pay the money.</p>
+
+<p>Of course, you could refuse.</p>
+
+<p>How’s that embargo coming along?</p>
+
+<p>Under <a href="https://www.law.cornell.edu/uscode/text/22/6064" target="_blank">Section 6064 of the US Code<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, the US president can take steps to suspend the embargo upon determining that a qualifying transitional government is in power. The requirement to take steps to terminate the embargo comes when the president determines that Cuba has a democratically elected government, as defined by the legislation we discussed earlier.</p>
+
+<p>The legislation doesn’t require you to pay every outstanding claim before the embargo can be lifted. You have to demonstrate progress. There’s considerable room for negotiation.</p>
+
+<p>Who do you suppose has the stronger negotiating position?</p>
+
+<p>Downes points out that a leader installed by a foreign power has two constituencies to worry about. One of them put him in power and the other lives in the country he’s supposed to govern. Those constituencies frequently have conflicting interests.</p>
+
+<p>The more dependent you are upon the United States for your political survival, the more difficult it becomes to convince your fellow Cubans that you’re representing their interests.</p>
+
+<p>And if you manage to establish a functioning democracy, acquire a broad base of domestic political support, and develop an economy sufficiently robust that you can afford to tell the United States to go to hell, there’s a distinct possibility that you will.</p>
+
+<p>After all, that’s one of the advantages of independence.</p>
+
+<h3><a name="what-happens-if-you-leave"></a>What happens if you leave?</h3>
+
+<p>There’s another problem with overthrowing someone else’s government.</p>
+
+<p>When the previous government of your own country has been overthrown, you generally have to live with the consequences.</p>
+
+<p>When you’ve overthrown someone else’s government, you can go home.</p>
+
+<p>Consider Libya.</p>
+
+<p>In 2011, following a NATO military intervention in support of Libyan rebels, Muammar Gaddafi was overthrown and killed. Much of the Libyan military disintegrated, leaving the country with plenty of armed men, many of whom had participated in the revolution, and a government which needed armed men to provide security.</p>
+
+<p>So the government paid them.</p>
+
+<p>However, as <a href="https://www.chathamhouse.org/2020/03/development-libyan-armed-groups-2014/1-introduction-development-armed-groups-since-2014" target="_blank">Chatham House explains in its study of Libyan armed groups<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>, while members of the regular military and police generally received their salaries directly from the government, members of armed groups generally received their government salaries via the leaders of those groups.</p>
+
+<p>If you’re a young Libyan who’s spent several months fighting alongside a group of men, taking orders from their commander, and you’re now receiving your paycheck from that same commander, who do you suppose you’re going to take orders from?</p>
+
+<p>The government wound up financing armed groups over which it had limited authority.</p>
+
+<p>Libya also had the misfortune of having foreign governments willing to provide <a href="https://documents.un.org/doc/undoc/gen/n19/345/94/pdf/n1934594.pdf" target="_blank">military assistance to opposing sides<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> in its subsequent civil war.</p>
+
+<p>The <a href="https://documents1.worldbank.org/curated/en/099212006062356985/pdf/IDU008fc01120d130041f90b93a09faf2988bfce.pdf" target="_blank">World Bank estimates<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a> that Libyan GDP per capita fell by half between 2011 and 2020.</p>
+
+<p>Would things have been better had NATO stayed?</p>
+
+<p>Possibly. Of course, having spent years fighting to get rid of a dictator, the Libyans might reasonably have objected to discovering that a group of foreign governments had taken it upon themselves to decide when the Libyans were competent to govern their own country.</p>
+
+<p>We have some experience with that in Cuba.</p>
+
+<h3><a name="but-surely-the-cubans-would-be-better-off"></a>But surely the Cubans would be better off?</h3>
+
+<p>On July 11, 2021, thousands of Cubans took to the streets in the largest nationwide demonstrations since the Cuban Revolution. Five years later, <a href="https://www.hrw.org/news/2026/07/10/five-years-on-hundreds-of-cuban-protesters-still-behind-bars" target="_blank">hundreds of protesters were still in prison<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a>.</p>
+
+<p>I can easily understand why someone living under the Cuban government would welcome the United States overthrowing it. I can also understand why someone living under that same government, equally anxious to see the back of it, would be horrified at the prospect.</p>
+
+<p>For that matter, imagine that you’re a Cuban who’s spent years trying to establish a viable democratic opposition to the government. You’ve been accused of being an American agent, a charge you’ve repeatedly and truthfully denied.</p>
+
+<p>This morning, the Americans started bombing your country.</p>
+
+<p>How’s your day going?</p>
+
+<p>There’s a danger in looking at Iraq, Libya, Afghanistan, or any of the other countries where foreign intervention has gone horribly wrong and concluding that we should never intervene in another country’s affairs. Had the Allies declined to intervene in the affairs of Nazi Germany, I suspect a considerable number of Europeans would have had some fairly strong opinions on the subject.</p>
+
+<p>Further, we have no way of knowing what would have happened in Libya had Gaddafi been allowed to send his military into Benghazi. The consequences of doing nothing can be every bit as horrific as the consequences of doing something.</p>
+
+<p>However, if you’re going to argue that the United States should overthrow the Cuban government, I think it’s reasonable to ask what, exactly, you’re trying to accomplish.</p>
+
+<p>If you want to improve the lives of ordinary Cubans, presumably you’d be interested in knowing what economic consequences the destruction of their government might have, how long those consequences might last, and what you’re prepared to do about them.</p>
+
+<p>If you want to establish a government friendly to the United States, it would be useful to understand why so many previous attempts to do so have failed.</p>
+
+<p>And if you want to bring democracy to Cuba, there’s a question I’d particularly like an answer to.</p>
+
+<p>Imagine that, five years from now, Cuba has a thriving democracy. Political prisoners have been released, the press is free, the judiciary is independent, opposition parties flourish, and international observers have declared the most recent election free and fair.</p>
+
+<p>The newly elected president of Cuba has campaigned on a platform of demanding the return of Guantánamo Bay, refusing to compensate American companies for property confiscated decades before most Cubans were born, and seeking reparations from the United States for the economic damage inflicted by more than sixty years of sanctions.</p>
+
+<p>He’s enormously popular.</p>
+
+<p>Have we succeeded?</p>
+
+<!-- example image
+<figure class="captioned">
+    <div class="image-container">
+        <a href="/static/images/bed.jpg" class="enlarge"><img src="/static/images/bed.jpg" width="600" alt="A slightly messy bed"><span class="visually-hidden"> (enlarge image)</span></a>
+    </div>
+    <figcaption>Make that bed! <a href="https://unsplash.com/photos/OZiflZqq0N0" target="_blank">Source<span class="fa fa-external-link fa_custom" aria-hidden="true"></span><span class="visually-hidden"> (opens in new tab)</span></a></figcaption>
+</figure>
+
+-->
+
+</article>
+
+
+
+          <p><strong>Please leave a comment below!</strong></p>
+
+
+
+<script type="text/javascript">
+    // estimated reading time
+    // via https://dev.to/michaelburrows/calculate-the-estimated-reading-time-of-an-article-using-javascript-2k9l
+
+    function readingTime() {
+        const article = document.getElementById("article");
+        const count   = s => s.trim() === "" ? 0 : s.trim().split(/\s+/).length;
+
+        // The average eighth grader in the US reads about 250 words a minute, but your average
+        // university student reads at almost twice that speed. However, my technical articles
+        // are more in-depth and can take some time to think about, so be fair to the reader
+        // and assume they'll take a bit longer for that.
+        const wpm   = "blog" === "articles" ? 250 : 350;
+        // innerText includes clipped screen-reader cues such as "(opens in
+        // new tab)", which nobody reads on screen, so take them back out.
+        let words = count(article.innerText);
+        article.querySelectorAll(".visually-hidden").forEach(el => words -= count(el.textContent));
+        const time  = Math.ceil(words / wpm);
+        // The whole phrase is written here so no-JS readers never see a
+        // bare " min read" with no number.
+        document.getElementById("time").innerText = `${time} min read`;
+    }
+    readingTime();
+</script>
+
+
+
+<!-- map images pop up when you click them -->
+<dialog id="overlay" class="overlay"></dialog>
+<script>
+    // A modal <dialog> gives Escape, a focus trap, an inert page and focus
+    // return to the image link for free. The link itself points at the image,
+    // so without JS it still opens the full-size file.
+    //
+    // The <img> is built here rather than sitting empty in the markup: src is
+    // required to be a non-empty URL, so a placeholder image with an empty src
+    // is invalid on every article and blog page. (It costs no request -- the
+    // image loading algorithm aborts on an empty src rather than resolving it
+    // against the document URL, whatever older browsers used to do.)
+    function showOverlay(img) {
+        const overlay = document.getElementById('overlay');
+        const overlayImage = document.createElement('img');
+        overlayImage.src = img.src;
+        overlayImage.alt = img.alt;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'overlay-close';
+        close.textContent = 'Close';
+        overlay.setAttribute('aria-label', img.alt);
+        overlay.replaceChildren(close, overlayImage);
+        overlay.showModal();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.image-container a.enlarge').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showOverlay(this.querySelector('img'));
+            });
+        });
+
+        // The dialog fills the screen, so any click on it closes it.
+        const overlay = document.getElementById('overlay');
+        overlay.addEventListener('click', () => overlay.close());
+    });
+</script>
+
+
+
+<hr>
+        <div class="prevNext">
+        <a href="/blog/america-is-not-a-christian-nation" class="prevPost">&laquo; America is not a Christian Nation</a>
+    </div>
+
+<hr>
+
+          <p>If you'd like top-notch consulting or training, <a
+          href="mailto:curtis.poe@gmail.com">email me</a> and let's discuss
+          how I can help you. Read <a href="/about">more about me</a>
+          to learn more about my background.</p>
+
+        <div id="disqus_thread"></div>
+      
+        <script>
+        var disqus_config = function () {
+            this.page.url        = "https://curtispoe.org/blog/the-us-attacked-cuba-now-what.html";
+            this.page.identifier = "blog/the-us-attacked-cuba-now-what";
+            this.page.title      = "The US Attacked Cuba. Now What?";
+        };
+        (function() { // DON'T EDIT BELOW THIS LINE
+        var d = document, s = d.createElement('script');
+        s.src = 'https://https-ovid-github-io.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+        })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+      
+      </main><!-- /.prose -->
+    </div><!-- /.page-body -->
+  </div><!-- /.wrap -->
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="shelf">
+        <a href="https://www.amazon.com/Perl-Hacks-Programming-Debugging-Surviving/dp/0596526741/" target="_blank"><img src="/static/images/perl-hacks.jpg" alt="The cover of the “Perl Hacks” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <a href="https://www.amazon.com/Beginning-Perl-Curtis-Poe/dp/1118013840/" target="_blank"><img src="/static/images/beginning-perl.jpg" alt="The cover of the “Beginning Perl” book"><span class="visually-hidden"> (opens in new tab)</span></a>
+        <p class="shelf-note">
+          <b>About the author</b>
+          Curtis “Ovid” Poe wrote <em>Beginning Perl</em> and co-wrote <em>Perl Hacks</em>.
+          Available for consulting and training — <a href="/about">read more about me</a>.
+        </p>
+      </div>
+
+
+
+<nav class="tag-cloud" aria-labelledby="tag-cloud-heading">
+<h2 class="tag-cloud-heading" id="tag-cloud-heading"><a name="all-tags"></a>All tags</h2>
+<ul class="cloud tags-scrollable">
+
+    <li><a href="/tags/programming" data-weight="9">Software</a></li>
+
+    <li><a href="/tags/ai" data-weight="8">AI</a></li>
+
+    <li><a href="/tags/business" data-weight="7">Business</a></li>
+
+    <li><a href="/tags/oop" data-weight="4">OOP</a></li>
+
+    <li><a href="/tags/perl" data-weight="4">Perl</a></li>
+
+    <li><a href="/tags/corinna" data-weight="3">Corinna</a></li>
+
+    <li><a href="/tags/writing" data-weight="3">Writing</a></li>
+
+    <li><a href="/tags/databases" data-weight="2">Databases</a></li>
+
+    <li><a href="/tags/math" data-weight="2">Math</a></li>
+
+    <li><a href="/tags/personal" data-weight="2">Personal</a></li>
+
+    <li><a href="/tags/politics" data-weight="2">Politics</a></li>
+
+    <li><a href="/tags/science" data-weight="2">Science</a></li>
+
+    <li><a href="/tags/space" data-weight="2">Space</a></li>
+
+    <li><a href="/tags/expat" data-weight="1">Moving Abroad</a></li>
+
+    <li><a href="/tags/family" data-weight="1">Family</a></li>
+
+    <li><a href="/tags/trench" data-weight="1">Trenches</a></li>
+
+</ul>
+</nav>
+
+
+      <div class="colophon">
+        <span>© 2018–2026 Curtis “Ovid” Poe</span>
+        <span class="colophon-links">
+          <a href="https://www.linkedin.com/in/curtispoe/">LinkedIn</a>
+          <a href="https://github.com/Ovid/">GitHub</a>
+          <a href="https://fosstodon.org/@ovid" rel="me">Mastodon</a>
+          <a href="https://bsky.app/profile/ovid.bsky.social">Bluesky</a>
+          <a href="/article.rss">Articles RSS</a>
+          <a href="/blog.rss">Blog RSS</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="arrow" aria-label="Back to top">↑</a>
+
+    
+    <script src="/static/js/prism.js?v=2a5405dd"></script>
+    
+    <script src="/static/js/collapsible.js?v=2a5405dd"></script>
+	
+    <!-- footnotes https://bitsofco.de/accessible-modal-dialog/ -->
+    
+    <!-- Show JS-only elements when JavaScript is enabled (Feature 002) -->
+    <script>
+        document.write('<style>.js-only { display: inline; }</style>');
+    </script>
+    
+    <div class="dialog-overlay" tabindex="-1" aria-hidden="true"></div>
+    
+    <script type="text/javascript" src="/static/js/Dialog.js?v=2a5405dd"></script>
+	  
+            <div id="dialog-1" class="dialog" role="dialog" aria-modal="true" aria-labelledby="note-1" aria-describedby="note-body-1" aria-hidden="true">
+        <strong id="note-1">Footnote #1</strong>
+        <div id="note-body-1"><p>Note the word future. There was no expiration date on that prohibition.</p>
+<p>Now, imagine that you're 45 years old, have a wife and three children, and have spent the past twenty years working for the government. You've just lost your job, possibly your pension, and you've been informed that you're no longer eligible to work for the largest employer in the country.</p>
+<p>You're welcome to seek employment in the private sector of an economy which we've just invaded.</p>
+<p>A week later, Bremer issued his second order, dissolving the Iraqi military, amongst other organizations.</p>
+<p>So we've also managed to put hundreds of thousands of men out of work, many of whom have military training, considerable experience with firearms, and a perfectly understandable grievance against the United States.</p>
+<p>What do you suppose happened next?</p></div>
+        <button type="button" aria-label="Close footnote" class="close-dialog" id="close-dialog-1"> <i class="fa fa-times" aria-hidden="true"></i> </button>
+    </div>
+
+    <script>
+        var dialogOverlay = document.querySelector('.dialog-overlay');
+        var myDialog1 = new Dialog(document.querySelector('#dialog-1'), dialogOverlay);
+        myDialog1.addEventListeners('#open-dialog-1', '#close-dialog-1');
+    </script>
+      
+    
+    <!-- NoScript fallback for footnotes (Feature 002-footnote-noscript-fallback) -->
+    <noscript>
+      <aside class="footnotes" id="footnotes-section" aria-label="Footnotes">
+        <h2><a name="footnotes"></a>Footnotes</h2>
+        <ol>
+          
+          <li id="footnote-1">
+            <p>Note the word future. There was no expiration date on that prohibition.</p>
+<p>Now, imagine that you're 45 years old, have a wife and three children, and have spent the past twenty years working for the government. You've just lost your job, possibly your pension, and you've been informed that you're no longer eligible to work for the largest employer in the country.</p>
+<p>You're welcome to seek employment in the private sector of an economy which we've just invaded.</p>
+<p>A week later, Bremer issued his second order, dissolving the Iraqi military, amongst other organizations.</p>
+<p>So we've also managed to put hundreds of thousands of men out of work, many of whom have military training, considerable experience with firearms, and a perfectly understandable grievance against the United States.</p>
+<p>What do you suppose happened next?</p>
+            <a href="#footnote-1-return" aria-label="Return to footnote 1 reference">
+              ↩ Return to text
+            </a>
+          </li>
+          
+        </ol>
+      </aside>
+    </noscript>
+    
+</body>
+</html>
+
+
